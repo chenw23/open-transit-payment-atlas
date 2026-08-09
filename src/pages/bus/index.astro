@@ -2,7 +2,13 @@
 import BusPaymentMatrix from "@components/BusPaymentMatrix.astro";
 import SeoHead from "@components/SeoHead.astro";
 import { loadBusSystems } from "@lib/data";
-import { busSystemModifiedDate, siteUrl } from "@lib/seo";
+import {
+  BUS_DATASET_ID,
+  DATA_CATALOG_ID,
+  SITE_ORGANIZATION_ID,
+  busSystemModifiedDate,
+  siteUrl,
+} from "@lib/seo";
 
 const systems = loadBusSystems();
 const homePath = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/`;
@@ -35,7 +41,7 @@ const description = `Compare bus fare payment methods and tap-off rules for ${sy
 const busJsonLd = {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "@id": `${siteUrl("/bus/").href}#dataset`,
+  "@id": BUS_DATASET_ID,
   name: "Open Transit Payment Atlas - Bus Payment Methods",
   description,
   url: siteUrl("/bus/").href,
@@ -43,12 +49,21 @@ const busJsonLd = {
   isAccessibleForFree: true,
   spatialCoverage: "Selected major cities worldwide, excluding mainland China",
   dateModified: latestModified,
+  measurementTechnique:
+    "Manual verification against official transit operator, authority and payment-provider sources",
+  variableMeasured: [
+    "Onboard payment methods",
+    "Contactless bank-card acceptance",
+    "Mobile fare credentials",
+    "Exit validation requirements",
+  ],
   creator: {
-    "@type": "Organization",
-    name: "Open Transit Payment Atlas",
-    url: siteUrl("/").href,
+    "@id": SITE_ORGANIZATION_ID,
   },
-  sameAs: "https://github.com/chenw23/open-transit-payment-atlas",
+  includedInDataCatalog: {
+    "@id": DATA_CATALOG_ID,
+  },
+  sameAs: ["https://github.com/chenw23/open-transit-payment-atlas"],
   keywords: [
     "bus payment methods",
     "bus contactless payment",
@@ -59,11 +74,13 @@ const busJsonLd = {
   distribution: [
     {
       "@type": "DataDownload",
+      name: "Bus payment methods JSON",
       encodingFormat: "application/json",
       contentUrl: siteUrl("/data/bus-systems.json").href,
     },
     {
       "@type": "DataDownload",
+      name: "Bus payment methods CSV",
       encodingFormat: "text/csv",
       contentUrl: siteUrl("/data/bus-systems.csv").href,
     },
@@ -81,6 +98,18 @@ const busJsonLd = {
       imagePath="/bus-og-image.png"
       imageAlt="Open Transit Payment Atlas bus payment-method matrix"
       jsonLd={busJsonLd}
+    />
+    <link
+      rel="alternate"
+      type="application/json"
+      title="Bus payment methods JSON"
+      href={siteUrl("/data/bus-systems.json")}
+    />
+    <link
+      rel="alternate"
+      type="text/csv"
+      title="Bus payment methods CSV"
+      href={siteUrl("/data/bus-systems.csv")}
     />
     <link rel="stylesheet" href={`${import.meta.env.BASE_URL}/styles.css`} />
   </head>

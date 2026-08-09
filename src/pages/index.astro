@@ -3,7 +3,12 @@ import PaymentMatrix from "@components/PaymentMatrix.astro";
 import SeoHead from "@components/SeoHead.astro";
 import { loadSystems } from "@lib/data";
 import {
+  BUS_DATASET_ID,
+  DATA_CATALOG_ID,
   HOME_TITLE,
+  RAIL_DATASET_ID,
+  SITE_ORGANIZATION_ID,
+  SITE_WEBSITE_ID,
   homeDescription,
   siteUrl,
   systemModifiedDate,
@@ -40,30 +45,67 @@ const homeJsonLd = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": `${siteUrl("/").href}#website`,
+      "@id": SITE_WEBSITE_ID,
       name: "Open Transit Payment Atlas",
       alternateName: "Transit Payment Atlas",
       url: siteUrl("/").href,
       description,
       inLanguage: "en",
-      sameAs: "https://github.com/chenw23/open-transit-payment-atlas",
+      publisher: {
+        "@id": SITE_ORGANIZATION_ID,
+      },
+      hasPart: [
+        { "@id": RAIL_DATASET_ID },
+        { "@id": BUS_DATASET_ID },
+      ],
+    },
+    {
+      "@type": "Organization",
+      "@id": SITE_ORGANIZATION_ID,
+      name: "Open Transit Payment Atlas",
+      url: siteUrl("/").href,
+      sameAs: ["https://github.com/chenw23/open-transit-payment-atlas"],
+    },
+    {
+      "@type": "DataCatalog",
+      "@id": DATA_CATALOG_ID,
+      name: "Open Transit Payment Atlas data catalog",
+      description:
+        "Passenger-facing payment-method datasets for urban rail and representative city bus networks.",
+      url: siteUrl("/").href,
+      inLanguage: "en",
+      provider: {
+        "@id": SITE_ORGANIZATION_ID,
+      },
+      dataset: [
+        { "@id": RAIL_DATASET_ID },
+        { "@id": BUS_DATASET_ID },
+      ],
     },
     {
       "@type": "Dataset",
-      "@id": `${siteUrl("/").href}#dataset`,
-      name: "Open Transit Payment Atlas",
+      "@id": RAIL_DATASET_ID,
+      name: "Open Transit Payment Atlas - Rail Payment Methods",
       description,
       url: siteUrl("/").href,
       inLanguage: "en",
       isAccessibleForFree: true,
       creator: {
-        "@type": "Organization",
-        name: "Open Transit Payment Atlas",
-        url: siteUrl("/").href,
+        "@id": SITE_ORGANIZATION_ID,
       },
-      sameAs: "https://github.com/chenw23/open-transit-payment-atlas",
+      includedInDataCatalog: {
+        "@id": DATA_CATALOG_ID,
+      },
+      sameAs: ["https://github.com/chenw23/open-transit-payment-atlas"],
       spatialCoverage: "Worldwide, excluding mainland China",
       dateModified: latestModified,
+      measurementTechnique:
+        "Manual verification against official transit operator, authority and payment-provider sources",
+      variableMeasured: [
+        "Fare-gate payment methods",
+        "Ticket-machine payment methods",
+        "Open-loop bank-card acceptance",
+      ],
       keywords: [
         "rail transit payment methods",
         "metro payment methods",
@@ -75,11 +117,13 @@ const homeJsonLd = {
       distribution: [
         {
           "@type": "DataDownload",
+          name: "Rail payment methods JSON",
           encodingFormat: "application/json",
           contentUrl: siteUrl("/data/systems.json").href,
         },
         {
           "@type": "DataDownload",
+          name: "Rail payment methods CSV",
           encodingFormat: "text/csv",
           contentUrl: siteUrl("/data/systems.csv").href,
         },
@@ -101,6 +145,18 @@ function joinValues(values: string[]): string {
       description={description}
       path="/"
       jsonLd={homeJsonLd}
+    />
+    <link
+      rel="alternate"
+      type="application/json"
+      title="Rail payment methods JSON"
+      href={siteUrl("/data/systems.json")}
+    />
+    <link
+      rel="alternate"
+      type="text/csv"
+      title="Rail payment methods CSV"
+      href={siteUrl("/data/systems.csv")}
     />
     <link rel="stylesheet" href={`${import.meta.env.BASE_URL}/styles.css`} />
   </head>

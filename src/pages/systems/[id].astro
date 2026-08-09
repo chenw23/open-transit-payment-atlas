@@ -1,26 +1,65 @@
 ---
 import PaymentCell from "@components/PaymentCell.astro";
 import SeoHead from "@components/SeoHead.astro";
-import { loadSystems, statusLabels } from "@lib/data";
+import { loadBusSystems, loadSystems, statusLabels } from "@lib/data";
 import {
   siteUrl,
+  systemBankCardAnswer,
   systemDescription,
   systemModifiedDate,
   systemTitle,
 } from "@lib/seo";
 
 export function getStaticPaths() {
-  return loadSystems().map((system) => ({
-    params: { id: system.id },
-    props: { system },
-  }));
+  const systems = loadSystems();
+  const busSystems = loadBusSystems();
+
+  return systems.map((system) => {
+    const sameCountryRail = systems.filter(
+      (candidate) =>
+        candidate.id !== system.id && candidate.country === system.country,
+    );
+    const samePaymentRail = systems.filter(
+      (candidate) =>
+        candidate.id !== system.id &&
+        candidate.country !== system.country &&
+        candidate.payment.gate_entry.contactless_bank_card.status ===
+          system.payment.gate_entry.contactless_bank_card.status,
+    );
+    const relatedRail = [...sameCountryRail];
+    for (const candidate of samePaymentRail) {
+      if (
+        relatedRail.length >= 4 ||
+        relatedRail.some((related) => related.id === candidate.id)
+      ) {
+        continue;
+      }
+      relatedRail.push(candidate);
+    }
+
+    return {
+      params: { id: system.id },
+      props: {
+        system,
+        relatedRail,
+        relatedBus: busSystems
+          .filter(
+            (candidate) =>
+              candidate.country === system.country ||
+              candidate.city === system.city,
+          )
+          .slice(0, 3),
+      },
+    };
+  });
 }
 
-const { system } = Astro.props;
+const { system, relatedRail, relatedBus } = Astro.props;
 const homePath = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/`;
 const title = systemTitle(system);
 const description = systemDescription(system);
 const pageUrl = siteUrl(`/systems/${system.id}/`).href;
+const bankCardAnswer = systemBankCardAnswer(system);
 const detailJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -28,10 +67,17 @@ const detailJsonLd = {
       "@type": "WebPage",
       "@id": `${pageUrl}#webpage`,
       name: title,
+      headline: `${system.system} payment methods`,
       description,
       url: pageUrl,
       inLanguage: "en",
       dateModified: systemModifiedDate(system),
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: siteUrl("/og-image.png").href,
+        width: 1200,
+        height: 630,
+      },
       citation: system.sources.map((source) => source.url),
       isPartOf: {
         "@id": `${siteUrl("/").href}#website`,
@@ -88,6 +134,8 @@ const detailJsonLd = {
       title={title}
       description={description}
       path={`/systems/${system.id}/`}
+      type="article"
+      modifiedDate={systemModifiedDate(system)}
       imageAlt={`${system.system} payment methods in ${system.city}, ${system.country}`}
       jsonLd={detailJsonLd}
     />
@@ -122,9 +170,11 @@ const detailJsonLd = {
       <section class="detail-intro">
         <div>
           <p class="eyebrow">{system.city}, {system.country}</p>
-          <h1>{system.system}</h1>
+          <h1>{system.system} payment methods</h1>
           <p class="lede">
-            Operated by {system.operator}. Last verified on {system.last_verified}.
+            Check how to enter the gates, buy tickets and use fare cards on
+            {system.system}. Operated by {system.operator}; last verified on
+            {system.last_verified}.
           </p>
           <a class="button secondary" href={system.official_website}>
             Official website ↗
@@ -142,7 +192,16 @@ const detailJsonLd = {
         </dl>
       </section>
 
-      <section class="detail-grid">
+      <section class="answer-panel" aria-labelledby="bank-card-answer">
+        <p class="eyebrow">Quick answer</p>
+        <h2 id="bank-card-answer">
+          Can I tap a bank card on {system.system}?
+        </h2>
+        <p>{bankCardAnswer}</p>
+        <a href="#payment-details">See every payment method ↓</a>
+      </section>
+
+      <section id="payment-details" class="detail-grid">
         <article class="detail-panel">
           <p class="eyebrow">Passenger access</p>
           <h2>Gate entry</h2>
@@ -177,6 +236,33 @@ const detailJsonLd = {
           {system.notes && <p>{system.notes}</p>}
         </article>
       </section>
+
+      {
+        (relatedRail.length > 0 || relatedBus.length > 0) && (
+          <section class="related-section" aria-labelledby="related-guides">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Continue comparing</p>
+                <h2 id="related-guides">Related payment guides</h2>
+              </div>
+            </div>
+            <div class="related-grid">
+              {relatedRail.map((related) => (
+                <a href={`${homePath}systems/${related.id}/`}>
+                  <small>Rail · {related.city}</small>
+                  <strong>{related.system} payment methods</strong>
+                </a>
+              ))}
+              {relatedBus.map((related) => (
+                <a href={`${homePath}bus/systems/${related.id}/`}>
+                  <small>Bus · {related.city}</small>
+                  <strong>{related.network} payment methods</strong>
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
     </main>
   </body>
 </html>

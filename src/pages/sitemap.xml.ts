@@ -17,16 +17,15 @@ function escapeXml(value: string): string {
 export function GET() {
   const systems = loadSystems();
   const busSystems = loadBusSystems();
-  const latestVerified = [
-    ...systems.map(systemModifiedDate),
-    ...busSystems.map(busSystemModifiedDate),
-  ]
+  const latestRailModified = systems.map(systemModifiedDate).sort().at(-1);
+  const latestBusModified = busSystems
+    .map(busSystemModifiedDate)
     .sort()
     .at(-1);
   const entries = [
     {
       location: siteUrl("/").href,
-      lastModified: latestVerified,
+      lastModified: latestRailModified,
     },
     ...systems.map((system) => ({
       location: siteUrl(`/systems/${system.id}/`).href,
@@ -34,7 +33,7 @@ export function GET() {
     })),
     {
       location: siteUrl("/bus/").href,
-      lastModified: busSystems.map(busSystemModifiedDate).sort().at(-1),
+      lastModified: latestBusModified,
     },
     ...busSystems.map((system) => ({
       location: siteUrl(`/bus/systems/${system.id}/`).href,

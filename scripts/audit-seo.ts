@@ -22,6 +22,21 @@ function matches(html: string, pattern: RegExp): string[] {
   return [...html.matchAll(pattern)].map((match) => match[1] ?? match[0]);
 }
 
+function decodeHtml(value: string): string {
+  return value
+    .replace(/&#(\d+);/g, (_, codePoint: string) =>
+      String.fromCodePoint(Number(codePoint)),
+    )
+    .replace(/&#x([0-9a-f]+);/gi, (_, codePoint: string) =>
+      String.fromCodePoint(Number.parseInt(codePoint, 16)),
+    )
+    .replaceAll("&amp;", "&")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#39;", "'")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">");
+}
+
 function targetCandidates(sourceFile: string, href: string): string[] {
   const targetPath = href.split("#")[0];
   const resolved = (
@@ -49,7 +64,12 @@ for (const file of htmlFiles) {
     ["canonical", /<link\s+rel="canonical"\s+href="([^"]+)"/gis, 1],
     ["H1", /<h1\b[^>]*>/gis, 1],
     ["Open Graph title", /<meta\s+property="og:title"\s+content="([^"]+)"/gis, 1],
+    ["Open Graph description", /<meta\s+property="og:description"\s+content="([^"]+)"/gis, 1],
     ["Open Graph image", /<meta\s+property="og:image"\s+content="([^"]+)"/gis, 1],
+    ["Open Graph image alt", /<meta\s+property="og:image:alt"\s+content="([^"]+)"/gis, 1],
+    ["Twitter card", /<meta\s+name="twitter:card"\s+content="([^"]+)"/gis, 1],
+    ["Twitter title", /<meta\s+name="twitter:title"\s+content="([^"]+)"/gis, 1],
+    ["Twitter description", /<meta\s+name="twitter:description"\s+content="([^"]+)"/gis, 1],
     ["JSON-LD", /<script\s+type="application\/ld\+json"/gis, 1],
   ];
 
@@ -69,8 +89,30 @@ for (const file of htmlFiles) {
     html,
     /<link\s+rel="canonical"\s+href="([^"]+)"/gis,
   )[0];
+  const ogTitle = matches(
+    html,
+    /<meta\s+property="og:title"\s+content="([^"]+)"/gis,
+  )[0];
+  const ogDescription = matches(
+    html,
+    /<meta\s+property="og:description"\s+content="([^"]+)"/gis,
+  )[0];
+  const twitterTitle = matches(
+    html,
+    /<meta\s+name="twitter:title"\s+content="([^"]+)"/gis,
+  )[0];
+  const twitterDescription = matches(
+    html,
+    /<meta\s+name="twitter:description"\s+content="([^"]+)"/gis,
+  )[0];
 
   if (title) {
+    const decodedTitle = decodeHtml(title);
+    if (decodedTitle.length < 30 || decodedTitle.length > 65) {
+      errors.push(
+        `${relativeFile}: title length ${decodedTitle.length} is outside 30-65`,
+      );
+    }
     if (titles.has(title)) {
       errors.push(`${relativeFile}: duplicate title also used by ${titles.get(title)}`);
     }
@@ -104,6 +146,64 @@ for (const file of htmlFiles) {
     }
     canonicalUrls.set(canonical, relativeFile);
   }
+  if (
+    title &&
+    ogTitle &&
+    decodeHtml(title) !== decodeHtml(ogTitle)
+  ) {
+    errors.push(`${relativeFile}: Open Graph title does not match title`);
+  }
+  if (
+    title &&
+    twitterTitle &&
+    decodeHtml(title) !== decodeHtml(twitterTitle)
+  ) {
+    errors.push(`${relativeFile}: Twitter title does not match title`);
+  }
+  if (description && ogDescription && description !== ogDescription) {
+    errors.push(`${relativeFile}: Open Graph description does not match description`);
+  }
+  if (description && twitterDescription && description !== twitterDescription) {
+    errors.push(`${relativeFile}: Twitter description does not match description`);
+  }
+
+  const jsonLdRaw = matches(
+    html,
+    /<script\s+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gis,
+  )[0];
+  if (jsonLdRaw) {
+    try {
+      JSON.parse(jsonLdRaw);
+    } catch (error) {
+      errors.push(
+        `${relativeFile}: invalid JSON-LD: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+  }
+
+  const isDetailPage =
+    relativeFile.startsWith(`systems${path.sep}`) ||
+    relativeFile.startsWith(`bus${path.sep}systems${path.sep}`);
+  if (isDetailPage) {
+    for (const [label, pattern] of [
+      ["article Open Graph type", /<meta\s+property="og:type"\s+content="article"/i],
+      ["article modified time", /<meta\s+property="article:modified_time"\s+content="[^"]+"/i],
+      ["quick answer section", /class="answer-panel"/i],
+      ["payment details anchor", /id="payment-details"/i],
+    ] as Array<[string, RegExp]>) {
+      if (!pattern.test(html)) {
+        errors.push(`${relativeFile}: missing ${label}`);
+      }
+    }
+
+    const relatedGuideLinks = matches(
+      html,
+      /class="related-grid"[\s\S]*?<a\s+href="([^"]+)"/g,
+    );
+    if (!html.includes('class="related-section"') || relatedGuideLinks.length < 1) {
+      errors.push(`${relativeFile}: missing related payment-guide links`);
+    }
+  }
 
   const pageIds = new Set(matches(html, /\sid="([^"]+)"/g));
   for (const href of matches(html, /\shref="([^"]+)"/g)) {
@@ -135,6 +235,29 @@ for (const file of htmlFiles) {
   }
 }
 
+for (const [file, expectedTypes] of [
+  [
+    path.join(DIST_DIR, "index.html"),
+    ["application/json", "text/csv"],
+  ],
+  [
+    path.join(DIST_DIR, "bus", "index.html"),
+    ["application/json", "text/csv"],
+  ],
+] as Array<[string, string[]]>) {
+  const html = fs.readFileSync(file, "utf8");
+  for (const type of expectedTypes) {
+    if (
+      !new RegExp(
+        `<link\\s+rel="alternate"\\s+type="${type.replace("/", "\\/")}"`,
+        "i",
+      ).test(html)
+    ) {
+      errors.push(`${path.relative(DIST_DIR, file)}: missing ${type} data alternate`);
+    }
+  }
+}
+
 const sitemapFile = path.join(DIST_DIR, "sitemap.xml");
 if (!fs.existsSync(sitemapFile)) {
   errors.push("sitemap.xml: missing");
@@ -160,9 +283,7 @@ if (!fs.existsSync(sitemapFile)) {
   const expectedModifiedDates = new Map([
     [
       siteUrl("/").href,
-      [...systems.map(systemModifiedDate), ...busSystems.map(busSystemModifiedDate)]
-        .sort()
-        .at(-1) as string,
+      systems.map(systemModifiedDate).sort().at(-1) as string,
     ],
     ...systems.map(
       (system) =>
