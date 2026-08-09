@@ -220,6 +220,81 @@
       url: https://www.lta.gov.sg/content/dam/ltagov/news/press/2024/240109_SimplyGo_FAQs_AnnexB.pdf
       accessed: "2026-07-22"
 
+- id: abu-dhabi-public-buses
+  country: United Arab Emirates
+  city: Abu Dhabi
+  region: Emirate of Abu Dhabi
+  network: Abu Dhabi Public Buses
+  operator: Abu Dhabi Mobility
+  modes: [city bus, suburban bus, regional bus]
+  official_website: https://admobility.gov.ae/en/pb-bus-service
+  last_verified: "2026-08-09"
+  boarding_validation: tap
+  exit_validation: required
+  payment:
+    cash:
+      status: no
+      notes: Public buses do not accept cash onboard; riders must obtain and top up a Hafilat card in advance.
+      source: Experience Abu Dhabi buses
+    transit_card:
+      status: yes
+      methods: [Hafilat card]
+      notes: The anonymous Hafilat card costs AED 10, is valid for 16 years, requires no eligibility documents and can carry stored value or a public-transport pass.
+      source: Abu Dhabi Mobility Hafilat cards
+    contactless_bank_card:
+      status: no
+      notes: Public buses do not accept bank-card payments onboard. Online or machine payment used to buy or recharge Hafilat does not make the bank card itself a bus credential.
+      source: Experience Abu Dhabi buses
+    mobile_wallet:
+      status: no
+      notes: Apple Pay, Google Pay and other bank-card wallets are not documented as direct onboard fare media, and no digital Hafilat card is established by the current official guidance.
+    qr_code:
+      status: no
+      notes: QR or barcode boarding payment is not documented for standard Abu Dhabi public buses.
+    official_app:
+      status: no
+      notes: The Darbi app is documented for timetables and journey information, while online Hafilat recharge is a card-management channel. Neither is documented as a fare credential presented to the onboard reader.
+      source: Abu Dhabi Mobility public buses
+    paper_ticket:
+      status: no
+      notes: Standard public-bus fares use Hafilat rather than an onboard paper ticket.
+    tourist_pass:
+      status: partial
+      methods: [7-day Hafilat pass, 30-day Hafilat pass]
+      notes: Visitors can load the AED 35 7-day pass or AED 95 30-day pass onto an anonymous Hafilat card. These are general public-transport passes, not visitor-exclusive products, and intercity services are excluded.
+      source: Abu Dhabi Mobility Hafilat passes
+  interoperability:
+    fare_capping: no
+    regional_card: yes
+    national_card: no
+    notes: Hafilat applies across standard public-bus services in Abu Dhabi, Al Ain and Al Dhafra, but no daily or weekly pay-as-you-go fare cap is documented. Tap in and tap out with the same card; eligible transfers must start within 60 minutes, cannot reverse direction and are limited to two transfers across three buses. Intercity services are excluded from the pass and transfer rules cited here.
+  sources:
+    - title: Abu Dhabi Mobility public buses
+      url: https://admobility.gov.ae/en/pb-bus-service
+      accessed: "2026-08-09"
+    - title: Abu Dhabi Mobility Hafilat cards
+      url: https://admobility.gov.ae/en/pb-bus-service/hafilat-cards
+      accessed: "2026-08-09"
+    - title: Abu Dhabi Mobility Hafilat how-to
+      url: https://admobility.gov.ae/en/pb-bus-service/hafilat-how-to-use
+      accessed: "2026-08-09"
+    - title: Abu Dhabi Mobility Hafilat recharge
+      url: https://admobility.gov.ae/en/pb-bus-service/recharge-hafilat-cards
+      accessed: "2026-08-09"
+    - title: Abu Dhabi Mobility Hafilat passes
+      url: https://admobility.gov.ae/en/pb-bus-service/hafilat-passes-for-hc
+      accessed: "2026-08-09"
+    - title: Abu Dhabi Mobility bus fares
+      url: https://admobility.gov.ae/en/pb-bus-service/hafilat-public-buses-fees
+      accessed: "2026-08-09"
+    - title: UAE Government public transport
+      url: https://u.ae/en/information-and-services/transportation/public-transport
+      accessed: "2026-08-09"
+    - title: Experience Abu Dhabi buses
+      url: https://visitabudhabi.ae/en/plan-your-trip/getting-around-abu-dhabi/buses
+      accessed: "2026-08-09"
+  notes: Standard-service fares are AED 2 plus 5 fils per kilometre, capped at AED 5 per journey under the current Abu Dhabi Mobility fare table.
+
 - id: dubai-public-buses
   country: United Arab Emirates
   city: Dubai
