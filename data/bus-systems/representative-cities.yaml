@@ -915,6 +915,70 @@
       accessed: "2026-08-14"
   notes: A municipal visitor page lists the current single bus fare as NIS 8. Validate on boarding; ordinary city buses do not require tap-off.
 
+- id: jerusalem-city-buses
+  country: Israel
+  city: Jerusalem
+  region: Jerusalem metropolitan area
+  network: Jerusalem City Buses
+  operator: Egged, Superbus and other licensed operators
+  modes: [city bus, metropolitan bus]
+  official_website: https://pti.org.il/derekh-shava/eng/?culture=en
+  last_verified: "2026-08-14"
+  boarding_validation: mixed
+  exit_validation: not_required
+  payment:
+    cash:
+      status: partial
+      notes: Ordinary cash ticket sales by the driver were cancelled under the national fare reform. Limited statutory exceptions remain for eligible passenger groups, so cash is not a general visitor payment method.
+      source: Israel public transport reform
+    transit_card:
+      status: yes
+      methods: [Rav-Kav]
+      notes: Rav-Kav is Israel's national public-transport smart card and is accepted across licensed Jerusalem bus operators.
+      source: Israel public transport reform
+    contactless_bank_card:
+      status: unknown
+      notes: Current official evidence does not establish direct Visa, Mastercard or other bank-card validation across Jerusalem city buses. A bank card can fund Rav-Kav or an approved payment app without becoming the onboard credential.
+    mobile_wallet:
+      status: unknown
+      notes: Direct Apple Pay or Google Pay validation on Jerusalem city buses is not established by the current official sources. Ministry-approved apps are recorded separately as QR credentials.
+    qr_code:
+      status: yes
+      methods: [Moovit, Pango, Rav-Pass, Cello]
+      notes: Ministry-approved payment apps can validate bus travel by scanning the onboard barcode or QR sticker and selecting the destination.
+      source: Israel public transport reform
+    official_app:
+      status: no
+      notes: Jerusalem municipal or light-rail information apps are not the city-bus fare credential; riders use Rav-Kav or approved national payment apps.
+    paper_ticket:
+      status: partial
+      notes: Driver-issued cash tickets are no longer generally available, although national rules retain limited exceptions for eligible passenger groups.
+      source: Israel public transport reform
+    tourist_pass:
+      status: partial
+      methods: [Anonymous Rav-Kav, Rav-Kav daily pass]
+      notes: Visitors can use an anonymous Rav-Kav loaded with stored value or eligible daily products. Coverage depends on distance and included transport modes.
+      source: Rav-Kav Online fares
+  interoperability:
+    fare_capping: partial
+    regional_card: yes
+    national_card: yes
+    notes: Rav-Kav and approved payment apps work across Israeli buses, Israel Railways and light rail. App billing can apply eligible daily or monthly best-fare calculations, and a 90-minute transfer can cover bus and Jerusalem Light Rail travel within the applicable distance band.
+  sources:
+    - title: Israel public transport reform
+      url: https://pti.org.il/derekh-shava/eng/?culture=en
+      accessed: "2026-08-14"
+    - title: Israel app payment guide
+      url: https://pti.org.il/docs/chargeApp/chargeAppEng_2.pdf
+      accessed: "2026-08-14"
+    - title: Jerusalem app validation guide
+      url: https://pti.org.il/datasites/lightrail/docs/booklet_Eng.pdf
+      accessed: "2026-08-14"
+    - title: Rav-Kav Online fares
+      url: https://ravkavonline.co.il/en/public-transport-in-israel
+      accessed: "2026-08-14"
+  notes: Validate Rav-Kav or an approved app when boarding. Ordinary city buses do not require tap-off.
+
 - id: amman-vision-bus-brt
   country: Jordan
   city: Amman
