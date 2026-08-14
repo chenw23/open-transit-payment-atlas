@@ -116,10 +116,10 @@
   country: Israel
   city: Jerusalem
   system: Jerusalem Light Rail
-  operator: Jerusalem Transportation Master Plan Team
+  operator: Cfir (Kfir)
   modes: [light rail]
-  official_website: https://jet.gov.il/en/information/
-  last_verified: "2026-07-22"
+  official_website: https://cfir.co.il/
+  last_verified: "2026-08-14"
   payment:
     gate_entry:
       local_transit_card:
@@ -143,16 +143,33 @@
         methods: [Rav-Kav Online, Rav-Pass, Moovit, Pango, egg]
         source: Israel public transport apps
       paper_or_token:
-        status: unknown
+        status: deprecated
+        methods: [Paper single-ride ticket]
+        notes: Cfir's new station machines replaced ordinary paper-ticket sales with reusable anonymous Rav-Kav cards. Narrow legacy or eligibility references remain in fare information, so paper tickets are recorded as deprecated rather than a current general visitor medium.
+        source: Mynet Cfir paper-ticket phase-out
       tourist_pass:
         status: partial
         methods: [Anonymous Rav-Kav fare products]
         notes: Visitor suitability depends on the fare product and registration channel.
     ticket_machine:
       cash:
-        status: unknown
+        status: partial
+        notes: Cfir states that some station machines accept both banknotes or coins and cards, while other machines are card-only. Cash transactions are subject to coin and change limits.
+        source: Cfir Rav-Kav loading
       bank_card:
-        status: unknown
+        status: yes
+        notes: Cfir confirms that station machines accept credit cards for buying or loading Rav-Kav fare products, with no minimum card-purchase amount.
+        source: Cfir Rav-Kav loading
+      contactless_card:
+        status: partial
+        notes: Contactless-capable bank cards can use the documented card-payment channel, but Cfir does not promise an NFC tap interface at every machine; riders may need to insert the card.
+        source: Cfir Rav-Kav loading
+      mobile_wallet:
+        status: no
+        notes: Cfir documents physical bank cards and cash as the station-machine payment methods. Approved mobile fare apps are a separate validation channel and are not presented as machine payment.
+      qr_payment:
+        status: no
+        notes: QR app fares are validated through the approved mobile apps rather than scanned as payment at the station ticket machine.
   interoperability:
     open_loop: no
     fare_capping: partial
@@ -166,6 +183,15 @@
     - title: Israel public transport apps
       url: https://govextra.gov.il/national-digital-agency/rising-lion-info-en/home/new/
       accessed: "2026-07-22"
+    - title: Cfir ticket purchase
+      url: https://cfir.co.il/tickets
+      accessed: "2026-08-14"
+    - title: Cfir Rav-Kav loading
+      url: https://cfir.co.il/refil
+      accessed: "2026-08-14"
+    - title: Mynet Cfir paper-ticket phase-out
+      url: https://jerusalem.mynet.co.il/local_news/article/hyvtuqzis
+      accessed: "2026-08-14"
 
 - id: algiers-metro
   country: Algeria
