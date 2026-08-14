@@ -98,13 +98,13 @@ export function busSystemDescription(system: BusSystem): string {
     not_required: "not required",
     route_dependent: "route dependent",
   }[system.exit_validation];
-  return `${system.network} fare guide: bank-card taps are ${SUPPORT_PHRASES[bankCardStatus]}; cash is ${SUPPORT_PHRASES[cashStatus]}; tap-off is ${tapOff}. Check fare cards, mobile tickets and passes.`;
+  return `${system.network} fare guide: bank-card taps are ${SUPPORT_PHRASES[bankCardStatus]}; cash is ${SUPPORT_PHRASES[cashStatus]}; tap-off is ${tapOff}. Check cards, mobile tickets and passes.`;
 }
 
 export function busSystemBankCardAnswer(system: BusSystem): string {
   const method = system.payment.contactless_bank_card;
   const answer: Record<PaymentStatus, string> = {
-    yes: `Yes. ${system.network} accepts physical contactless bank cards directly on board.`,
+    yes: `Yes. This network accepts physical contactless bank cards directly on board.`,
     partial: `Partly. Bank-card payment on ${system.network} is limited by route, vehicle, reader, issuer or card type.`,
     planned: `${system.network} has announced onboard bank-card payment, but the rollout is not yet complete.`,
     no: `No. ${system.network} does not currently accept physical contactless bank cards directly as the onboard fare credential.`,

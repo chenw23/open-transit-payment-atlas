@@ -845,3 +845,140 @@
     - title: Government PRD BMTA welfare card
       url: https://archive-thainews.prd.go.th/th/news/detail/TCATG190308123301177
       accessed: "2026-07-22"
+
+- id: tel-aviv-metropolitan-buses
+  country: Israel
+  city: Tel Aviv
+  region: Tel Aviv metropolitan area
+  network: Tel Aviv Metropolitan Buses
+  operator: Dan, Egged, Metropoline and other licensed operators
+  modes: [city bus, metropolitan bus]
+  official_website: https://www.tel-aviv.gov.il/en/Live/Transportation/Pages/PublicTransportaiton.aspx
+  last_verified: "2026-08-14"
+  boarding_validation: mixed
+  exit_validation: not_required
+  payment:
+    cash:
+      status: no
+      notes: Tel Aviv-Yafo Municipality states that cash is not accepted on buses; riders use Rav-Kav, an approved payment app or, where available, a supported bank card.
+      source: Tel Aviv city life
+    transit_card:
+      status: yes
+      methods: [Rav-Kav]
+      notes: Rav-Kav is Israel's national public-transport smart card and can be used across Tel Aviv bus operators.
+      source: Tel Aviv Rav-Kav
+    contactless_bank_card:
+      status: partial
+      notes: The current municipal public-transport page lists credit-card payment on Tel Aviv buses, including Apple Pay. Metropolitan service has multiple operators, and current official material does not clearly establish identical card coverage or transfer treatment on every vehicle and route.
+      source: Tel Aviv public transport
+    mobile_wallet:
+      status: partial
+      methods: [Apple Pay]
+      notes: Apple Pay is listed by the municipality as a bus payment option. Approved public-transport apps are recorded separately as QR credentials.
+      source: Tel Aviv public transport
+    qr_code:
+      status: yes
+      methods: [Moovit, Pango, Rav-Pass, Cello]
+      notes: Ministry-approved payment apps validate a bus trip by scanning the onboard barcode or QR sticker and selecting the destination.
+      source: Israel public transport apps
+    official_app:
+      status: no
+      notes: Tel Aviv municipality apps provide city services or travel information; the fare credentials are Rav-Kav or approved national payment apps rather than a municipal bus ticket app.
+    paper_ticket:
+      status: no
+      notes: Onboard paper tickets are not the standard fare medium for Tel Aviv buses.
+    tourist_pass:
+      status: partial
+      methods: [Anonymous Rav-Kav, Rav-Kav daily pass]
+      notes: Visitors commonly use an anonymous Rav-Kav, which requires no personal profile and can carry stored value or eligible fare products. Product coverage depends on distance and included transport modes.
+      source: Tel Aviv Rav-Kav
+  interoperability:
+    fare_capping: partial
+    regional_card: yes
+    national_card: yes
+    notes: Rav-Kav and approved payment apps are used across Israeli buses, rail and light rail. App charges are calculated after travel and can apply the best eligible daily or monthly fare; direct bank-card fare and transfer treatment may differ.
+  sources:
+    - title: Tel Aviv public transport
+      url: https://www.tel-aviv.gov.il/en/Live/Transportation/Pages/PublicTransportaiton.aspx
+      accessed: "2026-08-14"
+    - title: Tel Aviv city life
+      url: https://www.tel-aviv.gov.il/en/WorkAndStudy/Pages/Enjoying-City-Life.aspx
+      accessed: "2026-08-14"
+    - title: Tel Aviv Rav-Kav
+      url: https://visit.tel-aviv.gov.il/move/israels-travel-guide
+      accessed: "2026-08-14"
+    - title: Israel public transport apps
+      url: https://pti.org.il/derekh-shava/eng/?culture=en
+      accessed: "2026-08-14"
+    - title: Israel app payment guide
+      url: https://pti.org.il/docs/chargeApp/chargeAppEng_2.pdf
+      accessed: "2026-08-14"
+  notes: A municipal visitor page lists the current single bus fare as NIS 8. Validate on boarding; ordinary city buses do not require tap-off.
+
+- id: amman-vision-bus-brt
+  country: Jordan
+  city: Amman
+  region: Greater Amman
+  network: Vision City Bus and Amman BRT
+  operator: Amman Vision Transport
+  modes: [city bus, bus rapid transit]
+  official_website: https://www.ammanbus.jo/
+  last_verified: "2026-08-14"
+  boarding_validation: mixed
+  exit_validation: not_required
+  payment:
+    cash:
+      status: no
+      notes: The current operator payment page explicitly states that cash is not accepted on Vision City Bus or BRT services.
+      source: Amman Bus payment API
+    transit_card:
+      status: yes
+      methods: [Vision City Bus prepaid smart card]
+      notes: The rechargeable prepaid smart card is accepted across Vision City Bus and BRT services and can be purchased or topped up at official sales channels.
+      source: Amman Bus payment API
+    contactless_bank_card:
+      status: yes
+      schemes: [Visa, Mastercard]
+      notes: The current operator payment information lists bank cards among the accepted methods for Vision City Bus and BRT. A Jordan Islamic Bank campaign confirms Visa payment on both networks, and Mastercard announced the wider Amman transit-payment ecosystem.
+      source: Amman Bus payment API
+    mobile_wallet:
+      status: unknown
+      notes: Direct Apple Pay, Google Pay or other bank-card wallet acceptance is not clearly documented by the current operator payment page.
+    qr_code:
+      status: yes
+      methods: [Vision City Bus app virtual QR card]
+      notes: A free virtual QR card can be downloaded and recharged through the official Vision City Bus app.
+      source: Amman Bus payment API
+    official_app:
+      status: yes
+      methods: [Vision City Bus app]
+      notes: The official app provides the rechargeable virtual QR fare card used for boarding.
+      source: Amman Bus payment API
+    paper_ticket:
+      status: no
+      notes: The operator identifies prepaid smart cards, virtual QR cards and bank cards as the accepted fare media and does not list an onboard paper ticket.
+    tourist_pass:
+      status: no
+      notes: A dedicated visitor pass is not documented; visitors can use a bank card, prepaid smart card or the official app's virtual QR card.
+  interoperability:
+    fare_capping: unknown
+    regional_card: yes
+    national_card: no
+    notes: The Vision City Bus fare media are shared with Amman BRT. They are not documented as a nationwide Jordanian transit credential.
+  sources:
+    - title: Amman Bus
+      url: https://www.ammanbus.jo/
+      accessed: "2026-08-14"
+    - title: Amman Bus payment API
+      url: https://www.ammanbus.jo/api/payment-page
+      accessed: "2026-08-14"
+    - title: Vision City Bus app
+      url: https://apps.apple.com/sr/app/vision-city-bus/id1478721196
+      accessed: "2026-08-14"
+    - title: Jordan Islamic Bank Amman Bus Visa campaign
+      url: https://www.jordanislamicbank.com/en/news/albnk-alaslamy-alardny-yshark-bhmlt-fyza-m-bas-man-rhlt-lyk-wrhlt-lyna
+      accessed: "2026-08-14"
+    - title: Mastercard Amman transit payments
+      url: https://www.mastercard.com/news/eemea/en/perspectives/en/2023/accelerating-digital-payments-through-jordan-s-first-transit-payment-ecosystem/
+      accessed: "2026-08-14"
+  notes: Trip fares vary by route. The operator directs riders to its tariff table for the selected journey.
