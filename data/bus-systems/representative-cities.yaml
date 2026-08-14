@@ -937,11 +937,14 @@
       notes: Rav-Kav is Israel's national public-transport smart card and is accepted across licensed Jerusalem bus operators.
       source: Israel public transport reform
     contactless_bank_card:
-      status: unknown
-      notes: Current official evidence does not establish direct Visa, Mastercard or other bank-card validation across Jerusalem city buses. A bank card can fund Rav-Kav or an approved payment app without becoming the onboard credential.
+      status: planned
+      notes: Israel's Ministry of Transport announced a summer 2024 expansion of direct bank-card payment to Egged routes in Jerusalem. Later Hebrew reporting still described direct contactless validation as awaiting the state rollout, and no subsequent Jerusalem launch confirmation was found, so visitors should not rely on it yet.
+      source: Walla Jerusalem bank-card expansion announcement
     mobile_wallet:
-      status: unknown
-      notes: Direct Apple Pay or Google Pay validation on Jerusalem city buses is not established by the current official sources. Ministry-approved apps are recorded separately as QR credentials.
+      status: planned
+      methods: [Apple Pay, Google Pay]
+      notes: Direct wallet validation is part of the announced contactless-payment direction, but Hebrew reporting after the expected rollout date said tapping Apple Pay or Google Pay on the validator was still unavailable. Ministry-approved QR payment apps are already available and are recorded separately.
+      source: Walla Apple Pay public-transport update
     qr_code:
       status: yes
       methods: [Moovit, Pango, Rav-Pass, Cello]
@@ -977,6 +980,12 @@
     - title: Rav-Kav Online fares
       url: https://ravkavonline.co.il/en/public-transport-in-israel
       accessed: "2026-08-14"
+    - title: Walla Jerusalem bank-card expansion announcement
+      url: https://cars.walla.co.il/item/3648586
+      accessed: "2026-08-14"
+    - title: Walla Apple Pay public-transport update
+      url: https://cars.walla.co.il/item/3690907
+      accessed: "2026-08-14"
   notes: Validate Rav-Kav or an approved app when boarding. Ordinary city buses do not require tap-off.
 
 - id: amman-vision-bus-brt
@@ -1006,8 +1015,10 @@
       notes: The current operator payment information lists bank cards among the accepted methods for Vision City Bus and BRT. A Jordan Islamic Bank campaign confirms Visa payment on both networks, and Mastercard announced the wider Amman transit-payment ecosystem.
       source: Amman Bus payment API
     mobile_wallet:
-      status: unknown
-      notes: Direct Apple Pay, Google Pay or other bank-card wallet acceptance is not clearly documented by the current operator payment page.
+      status: partial
+      methods: [Google Wallet]
+      notes: Visa cards from participating Jordanian issuers can be added to Google Wallet and used wherever contactless Visa is accepted. Because issuer and card eligibility apply, wallet support is recorded as partial rather than network-wide for every rider.
+      source: Visa Google Wallet Jordan
     qr_code:
       status: yes
       methods: [Vision City Bus app virtual QR card]
@@ -1025,10 +1036,10 @@
       status: no
       notes: A dedicated visitor pass is not documented; visitors can use a bank card, prepaid smart card or the official app's virtual QR card.
   interoperability:
-    fare_capping: unknown
+    fare_capping: no
     regional_card: yes
     national_card: no
-    notes: The Vision City Bus fare media are shared with Amman BRT. They are not documented as a nationwide Jordanian transit credential.
+    notes: The Vision City Bus fare media are shared with Amman BRT. The operator calculates each fare by route and does not document a daily or weekly pay-as-you-go cap. The fare media are not documented as a nationwide Jordanian transit credential.
   sources:
     - title: Amman Bus
       url: https://www.ammanbus.jo/
@@ -1044,5 +1055,8 @@
       accessed: "2026-08-14"
     - title: Mastercard Amman transit payments
       url: https://www.mastercard.com/news/eemea/en/perspectives/en/2023/accelerating-digital-payments-through-jordan-s-first-transit-payment-ecosystem/
+      accessed: "2026-08-14"
+    - title: Visa Google Wallet Jordan
+      url: https://km.review.visa.com/about-visa/newsroom/press-releases/prl-12032025.html
       accessed: "2026-08-14"
   notes: Trip fares vary by route. The operator directs riders to its tariff table for the selected journey.
