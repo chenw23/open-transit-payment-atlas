@@ -854,7 +854,7 @@
   operator: Dan, Egged, Metropoline and other licensed operators
   modes: [city bus, metropolitan bus]
   official_website: https://www.tel-aviv.gov.il/en/Live/Transportation/Pages/PublicTransportaiton.aspx
-  last_verified: "2026-08-14"
+  last_verified: "2026-08-30"
   boarding_validation: mixed
   exit_validation: not_required
   payment:
@@ -869,13 +869,14 @@
       source: Tel Aviv Rav-Kav
     contactless_bank_card:
       status: partial
-      notes: The current municipal public-transport page lists credit-card payment on Tel Aviv buses, including Apple Pay. Metropolitan service has multiple operators, and current official material does not clearly establish identical card coverage or transfer treatment on every vehicle and route.
-      source: Tel Aviv public transport
+      schemes: [Visa, Mastercard]
+      notes: Dan officially accepts contactless Visa and Mastercard credit and debit cards, including foreign-issued cards, on all Dan routes. A validator photographed on Dan route 4 in Tel Aviv on 29 August 2026 displayed both card brands and the contactless symbol. The wider metropolitan network has multiple operators, and identical coverage is not established for every operator, so the network-wide status remains partial.
+      source: Dan contactless card payment
     mobile_wallet:
       status: partial
-      methods: [Apple Pay]
-      notes: Apple Pay is listed by the municipality as a bus payment option. Approved public-transport apps are recorded separately as QR credentials.
-      source: Tel Aviv public transport
+      methods: [Apple Pay, contactless bank-card wallets]
+      notes: Dan states that smartphones, smartwatches and electronic wallets linked to eligible Visa or Mastercard products can validate directly on all Dan routes. Apple Pay is also listed by the municipality. Coverage across every metropolitan operator is not established; approved public-transport QR apps are recorded separately.
+      source: Dan contactless card payment
     qr_code:
       status: yes
       methods: [Moovit, Pango, Rav-Pass, Cello]
@@ -896,11 +897,14 @@
     fare_capping: partial
     regional_card: yes
     national_card: yes
-    notes: Rav-Kav and approved payment apps are used across Israeli buses, rail and light rail. App charges are calculated after travel and can apply the best eligible daily or monthly fare; direct bank-card fare and transfer treatment may differ.
+    notes: Rav-Kav and approved payment apps are used across Israeli buses, rail and light rail. App charges are calculated after travel and can apply the best eligible daily or monthly fare. On Dan, direct contactless bank-card or wallet payment buys one full-fare bus ride for one passenger and does not include the 90-minute free transfer, profile discounts, periodic discounts or rail integration.
   sources:
     - title: Tel Aviv public transport
       url: https://www.tel-aviv.gov.il/en/Live/Transportation/Pages/PublicTransportaiton.aspx
-      accessed: "2026-08-14"
+      accessed: "2026-08-30"
+    - title: Dan contactless card payment
+      url: https://www.dan.co.il/faq/tshlvm-bmts-vt-krtys-hshry
+      accessed: "2026-08-30"
     - title: Tel Aviv city life
       url: https://www.tel-aviv.gov.il/en/WorkAndStudy/Pages/Enjoying-City-Life.aspx
       accessed: "2026-08-14"
@@ -913,7 +917,7 @@
     - title: Israel app payment guide
       url: https://pti.org.il/docs/chargeApp/chargeAppEng_2.pdf
       accessed: "2026-08-14"
-  notes: A municipal visitor page lists the current single bus fare as NIS 8. Validate on boarding; ordinary city buses do not require tap-off.
+  notes: A Dan route 4 onboard validator photographed in Tel Aviv on 29 August 2026 showed an NIS 8 fare for travel up to 15 km, a QR code for app validation, Rav-Kav, contactless, Visa and Mastercard acceptance. Validate on boarding; ordinary city buses do not require tap-off.
 
 - id: jerusalem-city-buses
   country: Israel
