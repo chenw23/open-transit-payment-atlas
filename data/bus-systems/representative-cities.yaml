@@ -1060,3 +1060,69 @@
       url: https://km.review.visa.com/about-visa/newsroom/press-releases/prl-12032025.html
       accessed: "2026-08-14"
   notes: Trip fares vary by route. The operator directs riders to its tariff table for the selected journey.
+
+- id: doha-karwa-buses
+  country: Qatar
+  city: Doha
+  region: Greater Doha and Qatar
+  network: Karwa Public Buses
+  operator: Mowasalat
+  modes: [city bus, regional bus, feeder bus]
+  official_website: https://www.mowasalat.com/mowasalat/public-transportation/
+  last_verified: "2026-08-30"
+  boarding_validation: mixed
+  exit_validation: required
+  payment:
+    cash:
+      status: no
+      notes: Karwa bus travel uses a Karwa Smartcard or supported QR fare credential; onboard cash is not offered as a standard fare channel.
+      source: Visit Qatar getting around
+    transit_card:
+      status: yes
+      methods: [Karwa Smartcard]
+      notes: The rechargeable Karwa Smartcard is the standard physical bus fare medium and can be managed through the Karwa Journey Planner.
+      source: Mowasalat public transportation
+    contactless_bank_card:
+      status: no
+      notes: Ordinary Visa, Mastercard and other bank cards are not documented as direct onboard fare credentials. Credit or debit card payment in the app or portal is used to recharge a Smartcard or buy a QR ticket.
+      source: Karwa Journey Planner
+    mobile_wallet:
+      status: no
+      notes: Apple Pay, Google Pay and other bank-card wallets are not documented as direct onboard fare credentials.
+    qr_code:
+      status: yes
+      methods: [Karwa Journey Planner QR ticket, Metrolink QR code]
+      notes: The official app supports QR transportation tickets. Riders scan the displayed credential on the onboard validator; a free QR code is also available for eligible Metrolink journeys.
+      source: Karwa Journey Planner
+    official_app:
+      status: yes
+      methods: [Karwa Journey Planner]
+      notes: The official app manages Smartcards and supports the purchase and presentation of QR transportation tickets.
+      source: Karwa Journey Planner
+    paper_ticket:
+      status: no
+      notes: Mowasalat's current passenger channels use Smartcards and app-based QR credentials rather than an onboard paper ticket.
+    tourist_pass:
+      status: partial
+      methods: [24-hour unlimited QR ticket]
+      notes: A 24-hour unlimited QR product is available in the official app, but it is a general fare product rather than a visitor-exclusive pass.
+      source: Karwa Journey Planner
+  interoperability:
+    fare_capping: no
+    regional_card: yes
+    national_card: partial
+    notes: Karwa fare media cover Mowasalat's Doha and intercity bus network, including supported feeder services, but are separate from the Qatar Rail Travel Card. Riders must validate when boarding and alighting; this is not an account-based daily fare cap.
+  sources:
+    - title: Mowasalat public transportation
+      url: https://www.mowasalat.com/mowasalat/public-transportation/
+      accessed: "2026-08-30"
+    - title: Mowasalat Karwa Journey Planner portal
+      url: https://mobile.mowasalat.com/mytrip/
+      accessed: "2026-08-30"
+    - title: Karwa Journey Planner
+      url: https://apps.apple.com/qa/app/karwa-journey-planner/id1371425483
+      accessed: "2026-08-30"
+    - title: Visit Qatar getting around
+      url: https://visitqatar.com/intl-en/plan-your-trip/education/student-assistance/getting-around-qatar
+      accessed: "2026-08-30"
+  notes: Use the same Karwa Smartcard or QR fare credential to validate at both boarding and exit. Bank-card payment for online purchase or recharge is not direct open-loop bus payment.

@@ -534,3 +534,80 @@
     - title: MRT-3
       url: https://dotrmrt3.gov.ph/
       accessed: "2026-07-22"
+
+- id: doha-metro-lusail-tram
+  country: Qatar
+  city: Doha
+  region: Doha and Lusail
+  system: Doha Metro and Lusail Tram
+  operator: Qatar Rail
+  modes: [metro, tram]
+  official_website: https://www.qr.com.qa/fares-and-travel-cards
+  last_verified: "2026-08-30"
+  payment:
+    gate_entry:
+      local_transit_card:
+        status: yes
+        methods: [Standard Travel Card, Goldclub Travel Card, Limited Use Travel Card]
+        notes: Qatar Rail travel cards are tapped at the start and end of each journey. The same fare system covers Doha Metro and Lusail Tram.
+        source: Visit Qatar Doha Metro guide
+      contactless_bank_card:
+        status: no
+        notes: Qatar Rail does not document ordinary Visa, Mastercard or other bank cards as direct gate credentials. Card payment used to buy or recharge a Travel Card does not make the bank card itself a fare medium.
+        source: Qatar Rail fares and travel cards
+      mobile_wallet:
+        status: no
+        notes: Apple Pay, Google Pay and other bank-card wallets are not documented as direct gate credentials.
+      qr_code:
+        status: no
+        notes: QR gate entry is not documented for Doha Metro or Lusail Tram.
+      official_app:
+        status: no
+        notes: The Qatar Rail app provides maps, live updates and station information, but its current description does not identify the app as a gate-entry credential.
+        source: Qatar Rail app
+      paper_or_token:
+        status: yes
+        methods: [Limited Use Travel Card]
+        notes: Qatar Rail offers a limited-use fare product in addition to rechargeable Travel Cards.
+        source: Qatar Rail fares and travel cards
+      tourist_pass:
+        status: yes
+        methods: [Standard Day Pass, Goldclub Day Pass]
+        notes: Day products are available, although they are general public fares rather than visitor-exclusive passes.
+        source: Qatar Rail fares and travel cards
+    ticket_machine:
+      cash:
+        status: yes
+        notes: Station vending machines sell Travel Cards and fare products and accept cash.
+        source: Qatar Rail fares and travel cards
+      bank_card:
+        status: yes
+        notes: Supported bank cards can be used to buy or recharge fare media at station machines; the resulting Travel Card, not the bank card, is presented at the gate.
+        source: Qatar Rail fares and travel cards
+      contactless_card:
+        status: partial
+        notes: Contactless payment may be available at supported vending machines, but it is a purchase channel rather than open-loop gate entry.
+        source: Qatar Rail fares and travel cards
+      mobile_wallet:
+        status: unknown
+        notes: Current official material reviewed does not clearly establish mobile-wallet acceptance at every station vending machine.
+      qr_payment:
+        status: unknown
+        notes: Current official material reviewed does not clearly establish QR payment at station vending machines.
+  interoperability:
+    open_loop: no
+    fare_capping: yes
+    regional_card: yes
+    national_card: no
+    notes: Qatar Rail Travel Cards cover Doha Metro and Lusail Tram, which connect at Lusail and Legtaifiya. Standard-class travel is capped at QAR 6 per day. The cards are not documented as a nationwide Qatar transit credential.
+  sources:
+    - title: Qatar Rail fares and travel cards
+      url: https://www.qr.com.qa/fares-and-travel-cards
+      accessed: "2026-08-30"
+    - title: Visit Qatar Doha Metro guide
+      url: https://visitqatar.com/intl-en/plan-your-trip/getting-around/doha-metro
+      accessed: "2026-08-30"
+    - title: Qatar Rail app
+      url: https://apps.apple.com/qa/app/qatar-rail/id962317816
+      accessed: "2026-08-30"
+  notes: Riders must tap the Travel Card both in and out. Bank-card acceptance for purchase or recharge must not be interpreted as direct contactless gate entry.
