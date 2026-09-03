@@ -295,6 +295,140 @@
       accessed: "2026-08-09"
   notes: Standard-service fares are AED 2 plus 5 fils per kilometre, capped at AED 5 per journey under the current Abu Dhabi Mobility fare table.
 
+- id: ajman-public-buses
+  country: United Arab Emirates
+  city: Ajman
+  region: Emirate of Ajman
+  network: Ajman Public Buses
+  operator: Ajman Transport Authority
+  modes: [city bus]
+  official_website: https://masaarmoney.com/
+  last_verified: "2026-09-03"
+  boarding_validation: tap
+  exit_validation: required
+  payment:
+    cash:
+      status: no
+      notes: The current Masaar Money guidance describes Ajman bus travel as cashless, without onboard paper tickets. This record covers internal routes; separate inter-emirate routes can have transition dates or different fare rules.
+      source: Masaar Money
+    transit_card:
+      status: yes
+      methods: [Masaar Money card]
+      notes: The Ajman Transport Authority's reloadable NFC card works across the Ajman bus network.
+      source: Masaar Money
+    contactless_bank_card:
+      status: yes
+      notes: Ajman's open-loop system accepts contactless bank cards directly onboard. Smart validators are installed on all public buses, and the launched service covers the internal routes represented here.
+      source: O-CITY Ajman launch
+    mobile_wallet:
+      status: yes
+      methods: [Apple Pay, Google Pay, contactless wearables]
+      notes: The open-loop validators accept supported wallets and wearable devices directly onboard.
+      source: O-CITY Ajman launch
+    qr_code:
+      status: unknown
+      notes: The current official and payment-provider guidance does not clearly document a QR or barcode credential for ordinary internal-bus boarding.
+    official_app:
+      status: unknown
+      methods: [Masaar Travel]
+      notes: The app supports account-based journey functions and electronic ticket purchase, but the published guidance does not clearly identify the credential presented for ordinary internal-bus boarding.
+      source: O-CITY Ajman implementation
+    paper_ticket:
+      status: no
+      notes: Masaar Money states that Ajman bus rides no longer use paper tickets.
+      source: Masaar Money
+    tourist_pass:
+      status: no
+      notes: No visitor-specific bus pass is documented.
+  interoperability:
+    fare_capping: unknown
+    regional_card: no
+    national_card: no
+    notes: Internal routes use a stop- and zone-based account system. Riders must use the same card or device to register entry and exit; no daily or weekly fare cap is documented.
+  sources:
+    - title: Masaar Money
+      url: https://masaarmoney.com/
+      accessed: "2026-09-03"
+    - title: O-CITY Ajman launch
+      url: https://www.o-city.com/blog/ajman-transport-authority-launches-open-loop-and-contactless-payment-system-in-public-transport-buses
+      accessed: "2026-09-03"
+    - title: O-CITY Ajman implementation
+      url: https://www.o-city.com/blog/ajman-transport-authority-partners-with-bpc-to-digitalize-ajman-public-transport-payments-through-o-city
+      accessed: "2026-09-03"
+    - title: WAM Ajman bus ridership
+      url: https://www.wam.ae/en/article/17ccvuk-ajman-records-199-million-public-bus-passengers
+      accessed: "2026-09-03"
+  notes: Ajman Transport Authority reported seven internal routes in the first half of 2026. The open-loop launch applies to those internal routes; this record does not generalize the same payment availability to every external route.
+
+- id: al-ain-public-buses
+  country: United Arab Emirates
+  city: Al Ain
+  region: Emirate of Abu Dhabi
+  network: Al Ain Public Buses
+  operator: Abu Dhabi Mobility
+  modes: [city bus, suburban bus]
+  official_website: https://admobility.gov.ae/en/pb-bus-service
+  last_verified: "2026-09-03"
+  boarding_validation: tap
+  exit_validation: required
+  payment:
+    cash:
+      status: no
+      notes: Standard public buses use Hafilat fare media rather than onboard cash payment.
+      source: Experience Abu Dhabi buses
+    transit_card:
+      status: yes
+      methods: [Hafilat card]
+      notes: Hafilat is the public-transport fare card for Abu Dhabi Emirate, including Al Ain. Riders tap the card when boarding and alighting.
+      source: Abu Dhabi Mobility Hafilat cards
+    contactless_bank_card:
+      status: no
+      notes: Bank cards can be used in purchase or recharge channels but are not documented as direct onboard credentials on Al Ain public buses.
+      source: Experience Abu Dhabi buses
+    mobile_wallet:
+      status: no
+      notes: Apple Pay, Google Pay and other bank-card wallets are not documented as direct onboard fare media, and current official guidance does not establish a digital Hafilat card.
+    qr_code:
+      status: no
+      notes: QR or barcode boarding payment is not documented for standard Al Ain public buses.
+    official_app:
+      status: no
+      notes: Darbi provides journey information and access to Hafilat services, but it is not documented as a fare credential presented to the onboard reader.
+      source: Abu Dhabi Mobility public buses
+    paper_ticket:
+      status: no
+      notes: Standard public-bus fares use Hafilat rather than an onboard paper ticket.
+    tourist_pass:
+      status: partial
+      methods: [7-day Hafilat pass, 30-day Hafilat pass]
+      notes: General Hafilat passes cover unlimited eligible trips within Al Ain city and its suburbs, but they are not visitor-exclusive and exclude intercity services.
+      source: Abu Dhabi Mobility Hafilat passes
+  interoperability:
+    fare_capping: no
+    regional_card: yes
+    national_card: no
+    notes: Hafilat is shared across standard public buses in Abu Dhabi, Al Ain and Al Dhafra. Tap the same card when boarding and alighting; eligible transfers and pass exclusions follow Abu Dhabi Mobility rules.
+  sources:
+    - title: Abu Dhabi Mobility public buses
+      url: https://admobility.gov.ae/en/pb-bus-service
+      accessed: "2026-09-03"
+    - title: Abu Dhabi Mobility Hafilat cards
+      url: https://admobility.gov.ae/en/pb-bus-service/hafilat-cards
+      accessed: "2026-09-03"
+    - title: Abu Dhabi Mobility Hafilat how-to
+      url: https://admobility.gov.ae/en/pb-bus-service/hafilat-how-to-use
+      accessed: "2026-09-03"
+    - title: Abu Dhabi Mobility Hafilat passes
+      url: https://admobility.gov.ae/en/pb-bus-service/hafilat-passes-for-hc
+      accessed: "2026-09-03"
+    - title: Experience Abu Dhabi buses
+      url: https://visitabudhabi.ae/en/plan-your-trip/getting-around-abu-dhabi/buses
+      accessed: "2026-09-03"
+    - title: WAM Al Ain bus service
+      url: https://www.wam.ae/en/details/1395303141406
+      accessed: "2026-09-03"
+  notes: Al Ain has its own city and suburban bus services, but uses the same Hafilat payment system and fare rules as the wider Emirate of Abu Dhabi.
+
 - id: dubai-public-buses
   country: United Arab Emirates
   city: Dubai
@@ -691,6 +825,70 @@
     - title: SRTA bus schedules
       url: https://eforms.srta.gov.ae/eforms/home.html
       accessed: "2026-07-22"
+
+- id: ras-al-khaimah-city-buses
+  country: United Arab Emirates
+  city: Ras Al Khaimah
+  region: Emirate of Ras Al Khaimah
+  network: RAKTA City Bus
+  operator: Ras Al Khaimah Transport Authority
+  modes: [city bus, express bus]
+  official_website: https://www.rakta.gov.ae/public-transport/
+  last_verified: "2026-09-03"
+  boarding_validation: tap
+  exit_validation: route_dependent
+  payment:
+    cash:
+      status: no
+      notes: Current government guidance says passengers must obtain an E-Saqr card to pay for a city-bus ride.
+      source: Heart of RAK public transport
+    transit_card:
+      status: yes
+      methods: [E-Saqr card]
+      notes: The E-Saqr stored-value card is designated for payment on internal public buses. A general Blue Card can be purchased on the bus or at the main bus station.
+      source: RAKTA public transport
+    contactless_bank_card:
+      status: unknown
+      notes: RAKTA does not document direct Visa, Mastercard or other bank-card tapping on ordinary city buses. Card payment in the Sayr app for eligible bookings is not the same as presenting a bank card onboard.
+    mobile_wallet:
+      status: unknown
+      notes: Direct Apple Pay, Google Pay or other wallet tapping on ordinary city buses is not established by the current official guidance.
+    qr_code:
+      status: unknown
+      notes: A QR or barcode credential for ordinary city-bus boarding is not established by the current official guidance.
+    official_app:
+      status: no
+      notes: Sayr provides journey planning, route tracking and online purchase for intercity tickets, but it is not documented as the ordinary city-bus fare credential.
+      source: Sayr by RAKTA
+    paper_ticket:
+      status: no
+      notes: Current city-bus guidance identifies E-Saqr as the fare medium rather than an onboard paper ticket.
+      source: Heart of RAK public transport
+    tourist_pass:
+      status: no
+      notes: No visitor-specific city-bus pass is documented.
+  interoperability:
+    fare_capping: no
+    regional_card: yes
+    national_card: no
+    notes: The ordinary City Bus lines published by RAKTA use a flat AED 8 fare, while the RAK Ride internal express service publishes stop-pair fares. RAKTA does not publish one universal tap-off instruction across these internal services, so exit validation is treated as route-dependent. E-Saqr also covers RAKTA intercity and international bus tickets, but it is not a UAE-wide transit card.
+  sources:
+    - title: RAKTA public transport
+      url: https://www.rakta.gov.ae/public-transport/
+      accessed: "2026-09-03"
+    - title: RAKTA E-Saqr launch
+      url: https://www.rakta.gov.ae/news/rakta-launches-e-saqr-card/
+      accessed: "2026-09-03"
+    - title: RAKTA E-Saqr intercity expansion
+      url: https://www.rakta.gov.ae/news/rakta-expands-saqr-card-usage-for-paying-intercity-bus-fares/
+      accessed: "2026-09-03"
+    - title: Heart of RAK public transport
+      url: https://www.heartofrak.com/en/rak-guide/life-in-rak/public-transport
+      accessed: "2026-09-03"
+    - title: Sayr by RAKTA
+      url: https://apps.apple.com/ae/app/sayr-by-rakta/id1525073858
+      accessed: "2026-09-03"
+  notes: This record covers RAKTA's internal City Bus and RAK Ride services. It excludes inter-emirate coaches and the international Musandam service.
 
 - id: muscat-mwasalat-buses
   country: Oman
