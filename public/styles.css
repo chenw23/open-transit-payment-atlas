@@ -1162,6 +1162,35 @@ h2 {
   line-height: 1.35;
 }
 
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1320px, calc(100% - 40px));
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
+  padding: 24px 0 32px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer nav {
+  display: flex;
+  gap: 16px;
+}
+
+.site-footer a {
+  font-weight: 700;
+}
+
+.privacy-grid .detail-panel:last-child {
+  grid-column: auto;
+}
+
 @media (max-width: 960px) {
   .intro-band,
   .detail-intro,
@@ -1312,5 +1341,12 @@ h2 {
 
   .related-grid {
     grid-template-columns: 1fr;
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    width: min(100% - 24px, 1320px);
   }
 }

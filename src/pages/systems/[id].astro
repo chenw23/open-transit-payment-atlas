@@ -1,6 +1,7 @@
 ---
 import PaymentCell from "@components/PaymentCell.astro";
 import SeoHead from "@components/SeoHead.astro";
+import SiteFooter from "@components/SiteFooter.astro";
 import { loadBusSystems, loadSystems, statusLabels } from "@lib/data";
 import {
   siteUrl,
@@ -264,5 +265,6 @@ const detailJsonLd = {
         )
       }
     </main>
+    <SiteFooter />
   </body>
 </html>

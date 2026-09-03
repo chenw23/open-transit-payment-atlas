@@ -1,6 +1,7 @@
 ---
 import BusPaymentCell from "@components/BusPaymentCell.astro";
 import SeoHead from "@components/SeoHead.astro";
+import SiteFooter from "@components/SiteFooter.astro";
 import { loadBusSystems, loadSystems } from "@lib/data";
 import {
   busSystemBankCardAnswer,
@@ -291,5 +292,6 @@ const jsonLd = {
         )
       }
     </main>
+    <SiteFooter />
   </body>
 </html>

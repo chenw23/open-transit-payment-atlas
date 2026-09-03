@@ -123,6 +123,43 @@ Export machine-readable data:
 npm run export:csv
 ```
 
+## Traffic Analytics
+
+The production build supports
+[Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/).
+When enabled, its lightweight browser beacon records aggregate traffic such as
+page views, referring sites, countries, devices, browsers, and operating
+systems. Cloudflare Web Analytics does not use cookies or `localStorage` to
+track individuals. This site does not define custom analytics events or collect
+search-box input.
+
+1. Add `chenw23.github.io` as a site in Cloudflare Web Analytics and copy its
+   site token.
+2. In the GitHub repository, open **Settings → Secrets and variables →
+   Actions → Variables**.
+3. Create the repository variable
+   `CLOUDFLARE_WEB_ANALYTICS_TOKEN` with that token.
+4. Re-run the Pages workflow or push a new commit.
+
+The variable can also be configured with GitHub CLI:
+
+```bash
+gh variable set CLOUDFLARE_WEB_ANALYTICS_TOKEN --body "<site-token>"
+```
+
+The workflow maps this value to
+`PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` during the static build. If the variable
+is absent, the analytics script is omitted, so local and pull-request builds do
+not send analytics accidentally. The Cloudflare site token is a public browser
+identifier rather than an API credential; it is kept in a repository variable
+to make deployment configuration replaceable without changing source code.
+
+For a one-off local verification:
+
+```bash
+PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN=test-token npm run build
+```
+
 ## Contribution Standard
 
 Every non-obvious payment claim should be backed by an official source:

@@ -1,6 +1,7 @@
 ---
 import BusPaymentMatrix from "@components/BusPaymentMatrix.astro";
 import SeoHead from "@components/SeoHead.astro";
+import SiteFooter from "@components/SiteFooter.astro";
 import { loadBusSystems } from "@lib/data";
 import {
   BUS_DATASET_ID,
@@ -242,6 +243,8 @@ const busJsonLd = {
         </article>
       </section>
     </main>
+
+    <SiteFooter />
 
     <script is:inline>
       const search = document.querySelector("#bus-search");

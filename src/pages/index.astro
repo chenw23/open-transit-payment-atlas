@@ -1,6 +1,7 @@
 ---
 import PaymentMatrix from "@components/PaymentMatrix.astro";
 import SeoHead from "@components/SeoHead.astro";
+import SiteFooter from "@components/SiteFooter.astro";
 import { loadSystems } from "@lib/data";
 import {
   BUS_DATASET_ID,
@@ -393,6 +394,8 @@ function joinValues(values: string[]): string {
         </a>
       </section>
     </main>
+
+    <SiteFooter />
 
     <script is:inline>
       const search = document.querySelector("#matrix-search");

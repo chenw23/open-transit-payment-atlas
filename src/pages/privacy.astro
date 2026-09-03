@@ -1,0 +1,117 @@
+---
+import SeoHead from "@components/SeoHead.astro";
+import SiteFooter from "@components/SiteFooter.astro";
+import { SITE_ORGANIZATION_ID, SITE_WEBSITE_ID, siteUrl } from "@lib/seo";
+
+const homePath = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/`;
+const title = "Privacy and Analytics | Open Transit Payment Atlas";
+const description =
+  "Learn how Open Transit Payment Atlas uses privacy-first, aggregate traffic analytics without cookies or collection of search-box input.";
+const pageUrl = siteUrl("/privacy/").href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${pageUrl}#webpage`,
+  name: title,
+  description,
+  url: pageUrl,
+  inLanguage: "en",
+  dateModified: "2026-09-03",
+  isPartOf: {
+    "@id": SITE_WEBSITE_ID,
+  },
+  publisher: {
+    "@id": SITE_ORGANIZATION_ID,
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      path="/privacy/"
+      type="article"
+      modifiedDate="2026-09-03"
+      jsonLd={jsonLd}
+    />
+    <link rel="stylesheet" href={`${import.meta.env.BASE_URL}/styles.css`} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href={homePath}>
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span>Open Transit Payment Atlas</span>
+        </a>
+        <nav>
+          <a href={homePath}>Rail</a>
+          <a href={`${homePath}bus/`}>Bus</a>
+          <a
+            class="icon-link"
+            href="https://github.com/chenw23/open-transit-payment-atlas"
+            aria-label="GH: GitHub repository"
+          >
+            GH
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-shell detail-page">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href={homePath}>Payment atlas</a></li>
+          <li aria-current="page"><span>Privacy</span></li>
+        </ol>
+      </nav>
+
+      <section class="detail-intro">
+        <div>
+          <p class="eyebrow">Site information</p>
+          <h1>Privacy and analytics</h1>
+          <p class="lede">
+            This site uses privacy-first aggregate analytics to understand which
+            public transport guides are useful and how visitors find them.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail-grid privacy-grid">
+        <article class="detail-panel">
+          <p class="eyebrow">Collected</p>
+          <h2>Aggregate traffic data</h2>
+          <p>
+            When analytics is enabled, Cloudflare Web Analytics records aggregate
+            page views and dimensions such as referring website, country, device
+            type, browser and operating system.
+          </p>
+        </article>
+        <article class="detail-panel">
+          <p class="eyebrow">Not collected</p>
+          <h2>No behavioral profiles</h2>
+          <p>
+            The analytics service does not use cookies or local storage to track
+            individuals over time. This site does not send search-box input or
+            define custom behavioral events.
+          </p>
+        </article>
+        <article class="detail-panel">
+          <p class="eyebrow">Provider</p>
+          <h2>Cloudflare Web Analytics</h2>
+          <p>
+            See Cloudflare's documentation for details about the service and its
+            privacy-first measurement model.
+          </p>
+          <a href="https://developers.cloudflare.com/web-analytics/">
+            Cloudflare Web Analytics documentation ↗
+          </a>
+        </article>
+      </section>
+    </main>
+
+    <SiteFooter />
+  </body>
+</html>

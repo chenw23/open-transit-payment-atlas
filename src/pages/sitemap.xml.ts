@@ -39,6 +39,10 @@ export function GET() {
       location: siteUrl(`/bus/systems/${system.id}/`).href,
       lastModified: busSystemModifiedDate(system),
     })),
+    {
+      location: siteUrl("/privacy/").href,
+      lastModified: "2026-09-03",
+    },
   ];
 
   const urls = entries

@@ -1,4 +1,6 @@
 ---
+import Analytics from "@components/Analytics.astro";
+
 interface Props {
   title: string;
   description: string;
@@ -75,3 +77,5 @@ const serializedJsonLd = jsonLd
     <script is:inline type="application/ld+json" set:html={serializedJsonLd} />
   )
 }
+
+<Analytics />

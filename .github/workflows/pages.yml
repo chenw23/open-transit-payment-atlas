@@ -38,9 +38,19 @@ jobs:
         run: npm run build
         env:
           ASTRO_TELEMETRY_DISABLED: "1"
+          PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
 
       - name: Audit SEO
         run: npm run audit:seo
+
+      - name: Audit analytics
+        run: npm run audit:analytics
+        env:
+          PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
+
+      - name: Report disabled analytics
+        if: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN == '' }}
+        run: echo "::warning::Cloudflare Web Analytics is disabled because CLOUDFLARE_WEB_ANALYTICS_TOKEN is not configured."
 
       - name: Upload artifact
         if: github.event_name != 'pull_request'
