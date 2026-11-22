@@ -328,7 +328,7 @@
   operator: Roads and Transport Authority
   modes: [metro, tram]
   official_website: https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Home
-  last_verified: "2026-07-22"
+  last_verified: "2026-11-22"
   payment:
     gate_entry:
       local_transit_card:
@@ -344,18 +344,23 @@
         notes: This is a device-limited digital nol card, not general Apple Pay, Google Pay, or bank-card wallet acceptance.
         source: RTA digital nol
       qr_code:
-        status: no
+        status: yes
+        methods: [nol digital QR ticket, nol paper QR ticket]
+        notes: Buy a Single Trip or 1-Day Pass in nol Pay or S'hail and scan the digital QR ticket at entry and exit. The code refreshes automatically and cannot be downloaded; an internet connection is required throughout travel. QR tickets work on Dubai Metro, Tram and public buses.
+        source: RTA QR tickets
       official_app:
-        status: no
-        notes: The nol Pay app issues or manages a supported digital nol card; the app itself is not scanned or shown as a gate ticket.
+        status: yes
+        methods: [nol Pay, S'hail]
+        notes: Both official apps issue digital QR tickets for Regular or Gold class, including Single Trip and all-zone 1-Day Pass products. Guest purchase is available with OTP verification; a physical nol card is not required for a QR ticket.
+        source: RTA QR tickets
       paper_or_token:
         status: yes
-        methods: [nol Red Ticket]
-        notes: RTA describes the nol Red Ticket as a paper-based ticket sold by ticket vending machines.
-        source: RTA nol
+        methods: [nol Red Ticket, nol paper QR ticket]
+        notes: Paper single-trip QR tickets are sold at Tram stations and selected Metro and bus stations through ticket vending or ticket office machines. Scan at entry and exit; the paper QR ticket expires at 23:59 on its purchase date. RTA also lists the physical nol Red Ticket separately.
+        source: RTA QR tickets
       tourist_pass:
         status: no
-        notes: RTA does not document a separate Dubai Metro tourist pass; the nol Red Ticket is a regular paper ticket.
+        notes: RTA offers regular Single Trip and 1-Day QR tickets; a separate tourist-only Metro pass is not documented.
     ticket_machine:
       cash:
         status: yes
@@ -379,6 +384,15 @@
     national_card: no
     notes: nol is the shared stored-value product for Dubai public transport.
   sources:
+    - title: RTA QR tickets
+      url: https://www.rta.ae/wps/portal/rta/ae/home/rta-services/service-details?serviceId=653
+      accessed: "2026-11-22"
+    - title: RTA nol Pay app
+      url: https://apps.apple.com/ae/app/nol-pay/id1541976471
+      accessed: "2026-11-22"
+    - title: RTA S'hail app
+      url: https://apps.apple.com/ae/app/shail/id1214681230
+      accessed: "2026-11-22"
     - title: RTA nol
       url: https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Home
       accessed: "2026-07-22"
@@ -391,6 +405,7 @@
     - title: Huawei digital nol
       url: https://consumer.huawei.com/ae-en/support/content/en-us15785525/
       accessed: "2026-07-22"
+  notes: The QR ticket is a prepaid nol fare credential scanned at the reader. Paying for it in an app with a bank card or Google Pay does not establish direct bank-card or bank-wallet tap-to-ride support.
 
 - id: paris-metro
   country: France
