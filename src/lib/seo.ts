@@ -97,6 +97,7 @@ export function busSystemDescription(system: BusSystem): string {
     required: "required",
     not_required: "not required",
     route_dependent: "route dependent",
+    unknown: "not verified",
   }[system.exit_validation];
   return `${system.network} fare guide: bank-card taps are ${SUPPORT_PHRASES[bankCardStatus]}; cash is ${SUPPORT_PHRASES[cashStatus]}; tap-off is ${tapOff}. Check cards, mobile tickets and passes.`;
 }

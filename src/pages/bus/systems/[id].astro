@@ -40,6 +40,19 @@ export function getStaticPaths() {
       relatedBus.push(candidate);
     }
 
+    if (relatedBus.length === 0) {
+      relatedBus.push(
+        ...systems
+          .filter(
+            (candidate) =>
+              candidate.id !== system.id &&
+              candidate.payment.contactless_bank_card.status ===
+                system.payment.contactless_bank_card.status,
+          )
+          .slice(0, 4),
+      );
+    }
+
     return {
       params: { id: system.id },
       props: {
@@ -69,6 +82,7 @@ const exitLabels = {
   required: "Required",
   not_required: "Not required",
   route_dependent: "Route dependent",
+  unknown: "Not verified",
 };
 const boardingLabels = {
   tap: "Tap",

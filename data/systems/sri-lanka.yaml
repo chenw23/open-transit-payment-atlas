@@ -1,0 +1,71 @@
+- id: colombo-commuter-rail
+  country: Sri Lanka
+  city: Colombo
+  region: Colombo metropolitan area
+  system: Colombo Commuter Rail
+  operator: Sri Lanka Railways
+  modes: [suburban rail]
+  official_website: https://pravesha.lk/en
+  last_verified: "2026-11-29"
+  payment:
+    gate_entry:
+      local_transit_card:
+        status: unknown
+        notes: Pravesha season tickets are not evidence of a physical stored-value transit card. Government-employee season tickets require registration and eligibility.
+      contactless_bank_card:
+        status: unknown
+        notes: Visa and Mastercard are confirmed for online ticket purchase, not as direct bank-card fare credentials at stations.
+      mobile_wallet:
+        status: unknown
+        notes: Apple Pay, Google Pay and Samsung Pay are not confirmed by the commuter-ticket payment FAQ. A phone displaying a QR ticket is recorded separately.
+      qr_code:
+        status: partial
+        methods: [Pravesha commuter e-ticket]
+        notes: Online normal tickets are available for second and third class only and are not valid on intercity trains. Each QR ticket is for one passenger and one trip, with a single station entry and exit. Present the ticket for validation; the source does not establish automatic gates at every station.
+        source: Pravesha commuter-ticket FAQ
+      official_app:
+        status: partial
+        methods: [Pravesha]
+        notes: The Sri Lanka Railways-published app purchases and manages tickets. The website FAQ links the official iOS and Android apps; commuter class restrictions and government-season eligibility still apply.
+        source: Pravesha official app metadata
+      paper_or_token:
+        status: partial
+        methods: [Printed Pravesha QR e-ticket]
+        notes: The commuter-ticket FAQ permits a printed e-ticket if the phone cannot show the ticket. This does not independently verify other paper tickets or token products.
+        source: Pravesha commuter-ticket FAQ
+      tourist_pass:
+        status: unknown
+        notes: A dedicated tourist pass was not verified. Government concession season tickets are not a visitor product.
+    ticket_machine:
+      cash:
+        status: unknown
+        notes: Cash acceptance at physical machines or ticket counters was not established by the reviewed online-ticket sources.
+      bank_card:
+        status: partial
+        schemes: [Visa, Mastercard]
+        notes: The Pravesha commuter-ticket FAQ explicitly supports Visa and Mastercard credit/debit cards for online purchase. This records the official ticket-purchase channel, not confirmed physical ticket-machine acceptance. Card schemes and LANKAQR offered by the separate seat-reservation service must not be copied to commuter tickets.
+        source: Pravesha commuter-ticket FAQ
+      contactless_card:
+        status: unknown
+      mobile_wallet:
+        status: unknown
+      qr_payment:
+        status: unknown
+        notes: The QR on an issued ticket is a validation credential. LANKAQR payment for commuter tickets was not verified; the FAQ currently lists online Visa and Mastercard payments only.
+  interoperability:
+    open_loop: unknown
+    fare_capping: unknown
+    regional_card: unknown
+    national_card: unknown
+    notes: This representative Colombo record covers Sri Lanka Railways normal commuter tickets, which can be bought up to seven days ahead and are not tied to a particular train. It excludes intercity seat reservations; a QR e-ticket or a card-funded online purchase does not establish open-loop bank-card entry.
+  sources:
+    - title: Pravesha commuter-ticket FAQ
+      url: https://pravesha.lk/en
+      accessed: "2026-11-29"
+    - title: Pravesha official app metadata
+      url: https://itunes.apple.com/lookup?id=6744923512&country=lk
+      accessed: "2026-11-29"
+    - title: Pravesha online commuter payment terms
+      url: https://pravesha.lk/en/terms-and-conditions
+      accessed: "2026-11-29"
+  notes: Pravesha is authorized by the Sri Lanka Railway Department. Its public FAQ identifies the normal commuter ticket, online second/third-class restrictions, Visa/Mastercard purchase, individual QR tickets and a printed-ticket fallback. The currently published terms page is labelled draft; payment support is independently confirmed in the FAQ. No payment claim from a third-party railway booking site or intercity reservation portal is used here.

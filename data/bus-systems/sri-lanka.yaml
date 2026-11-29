@@ -1,0 +1,51 @@
+- id: colombo-lanka-metro-buses
+  country: Sri Lanka
+  city: Colombo
+  region: Colombo metropolitan area
+  network: Lanka Metro Pilot Buses
+  operator: Lanka Metro Transit (Pvt) Ltd
+  modes: [city bus]
+  official_website: https://lankametro.lk/en
+  last_verified: "2026-11-29"
+  boarding_validation: scan
+  exit_validation: unknown
+  payment:
+    cash:
+      status: unknown
+      notes: The reviewed official app and operator website do not establish onboard cash acceptance on the pilot routes. A non-official Metro Bus information site is not used as cash-payment evidence.
+    transit_card:
+      status: unknown
+      notes: The operator website advertises an LMT Touch card, but the latest app description lists tap-and-go payments and travel-card top-ups as coming soon. The usable physical-card products and vehicle coverage were not established, so these are not recorded as generally available.
+    contactless_bank_card:
+      status: unknown
+      notes: The app's coming-soon tap-and-go wording does not identify physical bank-card acceptance or card schemes. NCG Express/Commercial Bank payment announcements concern another operator and do not establish support here.
+    mobile_wallet:
+      status: unknown
+      notes: Direct Apple Pay, Google Pay and Samsung Pay fare payment is not confirmed. Current phone-based QR tickets are recorded separately.
+    qr_code:
+      status: partial
+      methods: [LMT-GO mobile QR fare ticket]
+      notes: The official operator website describes scanning mobile QR tickets for boarding. Its operator-published app lists QR fare payments and offline access to valid tickets, but explicitly limits availability to selected Colombo pilot routes.
+      source: Lanka Metro Transit official website
+    official_app:
+      status: partial
+      methods: [LMT-GO]
+      notes: The App Store listing is published by Lanka Metro Transit (Pvt) Ltd and was updated on 28 November 2026. It confirms fare payments, transaction history and offline valid tickets on selected pilot routes. Tap-and-go and travel-card top-ups remain listed under coming soon.
+      source: LMT-GO official app metadata
+    paper_ticket:
+      status: unknown
+    tourist_pass:
+      status: unknown
+  interoperability:
+    fare_capping: unknown
+    regional_card: unknown
+    national_card: unknown
+    notes: No reviewed official source states whether a QR rider must validate again when alighting, or confirms fare capping or cross-operator card interoperability. Do not infer a tap-off rule from stage-based fares or the future tap-and-go feature.
+  sources:
+    - title: Lanka Metro Transit official website
+      url: https://lankametro.lk/en
+      accessed: "2026-11-29"
+    - title: LMT-GO official app metadata
+      url: https://itunes.apple.com/lookup?id=6761980523&country=lk
+      accessed: "2026-11-29"
+  notes: This record is limited to the operator-reported Colombo urban pilot. It is not general coverage of SLTB buses, all private buses, or long-distance coaches. Current QR support is kept separate from the website's broader cashless marketing and the app's coming-soon tap/card-top-up features; an unknown exit-validation value records the missing passenger rule.

@@ -701,6 +701,12 @@ h2 {
   color: var(--amber);
 }
 
+.validation-unknown {
+  border-color: #d2d8d5;
+  background: #f3f5f4;
+  color: #5f6965;
+}
+
 .support {
   display: inline-flex;
   min-width: 28px;

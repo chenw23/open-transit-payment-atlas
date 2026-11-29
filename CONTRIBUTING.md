@@ -68,6 +68,11 @@ country. Add another city only when its payment model materially differs or it
 fills a clear evidence gap. Bus records must explicitly state whether riders
 tap off.
 
+If an official source does not establish the exit-validation rule, use
+`exit_validation: unknown` and explain the gap in the record notes. Do not turn
+an undocumented rule into `not_required`, or apply a QR-ticket rule to bank
+cards without evidence.
+
 Run:
 
 ```bash

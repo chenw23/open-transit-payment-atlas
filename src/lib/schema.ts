@@ -96,7 +96,7 @@ export const busSystemSchema = z.object({
   official_website: z.string().url(),
   last_verified: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   boarding_validation: z.enum(["tap", "scan", "show", "cash", "mixed"]),
-  exit_validation: z.enum(["required", "not_required", "route_dependent"]),
+  exit_validation: z.enum(["required", "not_required", "route_dependent", "unknown"]),
   payment: busPaymentSchema,
   interoperability: z.object({
     fare_capping: paymentStatusSchema.default("unknown"),
