@@ -42,9 +42,9 @@
         notes: Cash acceptance at physical machines or ticket counters was not established by the reviewed online-ticket sources.
       bank_card:
         status: partial
-        schemes: [Visa, Mastercard]
-        notes: The Pravesha commuter-ticket FAQ explicitly supports Visa and Mastercard credit/debit cards for online purchase. This records the official ticket-purchase channel, not confirmed physical ticket-machine acceptance. Card schemes and LANKAQR offered by the separate seat-reservation service must not be copied to commuter tickets.
-        source: Pravesha commuter-ticket FAQ
+        schemes: [Visa, Mastercard, American Express, Diners Club, Discover]
+        notes: Pravesha normal commuter tickets explicitly support online Visa/Mastercard credit/debit payment. A separate, commuter-relevant Online Season Ticket Service lists Visa, Mastercard, American Express, Diners Club and Discover in its own payment terms. Those extra schemes apply to eligible weekly/monthly season purchases, not automatically to normal Pravesha tickets or physical ticket machines. Intercity reservation payment lists are not used as commuter evidence.
+        source: Sri Lanka Railways online season-ticket terms
       contactless_card:
         status: unknown
       mobile_wallet:
@@ -57,8 +57,14 @@
     fare_capping: unknown
     regional_card: unknown
     national_card: unknown
-    notes: This representative Colombo record covers Sri Lanka Railways normal commuter tickets, which can be bought up to seven days ahead and are not tied to a particular train. It excludes intercity seat reservations; a QR e-ticket or a card-funded online purchase does not establish open-loop bank-card entry.
+    notes: Normal Pravesha commuter tickets can be bought up to seven days ahead and are not tied to a train. The government extended online monthly season purchases to private-sector employees from 1 October 2026; applicants must first verify their season profile and NIC at an enabled station. The season terms permit one onward and one return journey per day and require entry/exit validation where applicable. A prepaid weekly/monthly ticket is not automatic pay-as-you-go fare capping, a physical stored-value card, or evidence of direct bank-card gate entry. Intercity seat reservations remain outside this record.
   sources:
+    - title: Sri Lanka Railways online season-ticket terms
+      url: https://seatreservation.railway.gov.lk/mtktwebslr/
+      accessed: "2026-11-29"
+    - title: Ministry of Digital Economy private-sector season launch
+      url: https://mode.gov.lk/news#news-65
+      accessed: "2026-11-29"
     - title: Pravesha commuter-ticket FAQ
       url: https://pravesha.lk/en
       accessed: "2026-11-29"
@@ -68,4 +74,4 @@
     - title: Pravesha online commuter payment terms
       url: https://pravesha.lk/en/terms-and-conditions
       accessed: "2026-11-29"
-  notes: Pravesha is authorized by the Sri Lanka Railway Department. Its public FAQ identifies the normal commuter ticket, online second/third-class restrictions, Visa/Mastercard purchase, individual QR tickets and a printed-ticket fallback. The currently published terms page is labelled draft; payment support is independently confirmed in the FAQ. No payment claim from a third-party railway booking site or intercity reservation portal is used here.
+  notes: Pravesha's public FAQ establishes normal second/third-class commuter tickets, Visa/Mastercard purchase, individual QR tickets and a printed-ticket fallback. Its currently published terms page is labelled draft; those normal-ticket claims are independently confirmed in the FAQ. The separately inspected weekly/monthly season-ticket terms and government implementation notice provide additional commuter payment evidence; neither an intercity booking list nor season eligibility is generalized to ordinary visitor tickets. Physical counter/machine payment and direct gate-card rules are still not established by these online channels.

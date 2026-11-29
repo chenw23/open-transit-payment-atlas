@@ -7,21 +7,26 @@
   modes: [city bus]
   official_website: https://lankametro.lk/en
   last_verified: "2026-11-29"
-  boarding_validation: scan
+  boarding_validation: mixed
   exit_validation: unknown
   payment:
     cash:
-      status: unknown
-      notes: The reviewed official app and operator website do not establish onboard cash acceptance on the pilot routes. A non-official Metro Bus information site is not used as cash-payment evidence.
+      status: yes
+      notes: The operator's expanded passenger FAQ explicitly accepts cash. The same rule is stated in its English, Sinhala and Tamil answers. This record remains limited to the Colombo pilot network, not every SLTB or private bus.
+      source: Lanka Metro passenger payment FAQ
     transit_card:
-      status: unknown
-      notes: The operator website advertises an LMT Touch card, but the latest app description lists tap-and-go payments and travel-card top-ups as coming soon. The usable physical-card products and vehicle coverage were not established, so these are not recorded as generally available.
+      status: partial
+      methods: [LMT Touch Smart Card]
+      notes: The operator's English FAQ lists contactless LMT Smart Cards as accepted; the Sinhala and Tamil versions identify LMT Touch contactless smart cards. Coverage is limited to the reported pilot. The app's coming-soon travel-card top-up feature must not be treated as proof that physical smart-card acceptance is absent.
+      source: Lanka Metro passenger payment FAQ
     contactless_bank_card:
       status: unknown
       notes: The app's coming-soon tap-and-go wording does not identify physical bank-card acceptance or card schemes. NCG Express/Commercial Bank payment announcements concern another operator and do not establish support here.
     mobile_wallet:
-      status: unknown
-      notes: Direct Apple Pay, Google Pay and Samsung Pay fare payment is not confirmed. Current phone-based QR tickets are recorded separately.
+      status: partial
+      methods: [LMT GO Wallet]
+      notes: The expanded operator FAQ explicitly lists its local LMT GO Wallet, and the app confirms QR fare payments. This does not establish direct Apple Pay, Google Pay or Samsung Pay acceptance. Handset tap-and-go and in-app card top-ups remain listed as future app features; do not infer general NFC wallet support.
+      source: Lanka Metro passenger payment FAQ
     qr_code:
       status: partial
       methods: [LMT-GO mobile QR fare ticket]
@@ -40,12 +45,21 @@
     fare_capping: unknown
     regional_card: unknown
     national_card: unknown
-    notes: No reviewed official source states whether a QR rider must validate again when alighting, or confirms fare capping or cross-operator card interoperability. Do not infer a tap-off rule from stage-based fares or the future tap-and-go feature.
+    notes: The operator FAQ identifies the Makumbura interchange and CM01 Kadawatha / CM02 Colombo Fort corridors. It does not state whether riders must validate when alighting, or establish fare capping and cross-operator interoperability. The local smart card and wallet are operator products, not proof of a national common fare card.
   sources:
+    - title: Lanka Metro passenger payment FAQ
+      url: https://lankametro.lk/en
+      accessed: "2026-11-29"
+    - title: Lanka Metro Sinhala passenger FAQ
+      url: https://lankametro.lk/si
+      accessed: "2026-11-29"
+    - title: Lanka Metro Tamil passenger FAQ
+      url: https://lankametro.lk/ta
+      accessed: "2026-11-29"
     - title: Lanka Metro Transit official website
       url: https://lankametro.lk/en
       accessed: "2026-11-29"
     - title: LMT-GO official app metadata
       url: https://itunes.apple.com/lookup?id=6761980523&country=lk
       accessed: "2026-11-29"
-  notes: This record is limited to the operator-reported Colombo urban pilot. It is not general coverage of SLTB buses, all private buses, or long-distance coaches. Current QR support is kept separate from the website's broader cashless marketing and the app's coming-soon tap/card-top-up features; an unknown exit-validation value records the missing passenger rule.
+  notes: This record covers the operator-reported Colombo urban pilot, including CM01 and CM02. Its dynamically expanded English/Sinhala/Tamil FAQ establishes cash, local smart-card, QR and local wallet support; those answers were not present in the initially collapsed static page. This is not general coverage of SLTB buses, other operators or long-distance coaches. Future app tap/card-top-up features are separate from physical smart-card fare acceptance, and the unpublished alighting rule still requires operator confirmation.

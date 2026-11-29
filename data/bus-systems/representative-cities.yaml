@@ -919,22 +919,22 @@
   payment:
     cash:
       status: no
-      notes: Mwasalat's city-bus cash-payment withdrawal took effect on 1 August 2026 in Muscat and Salalah. The Ministry of Information's Oman Daily and Oman Observer notices specify approved electronic payment methods only. This does not establish a cash ban on intercity coaches or at ticket offices.
+      notes: Onboard cash stopped on Muscat and Salalah city buses on 1 August 2026. This is distinct from advance payment at an authorized point of sale. The operator's public help explicitly permits buying city tickets with cash/other payment methods at POS locations and topping up Sayir without a credit card; the rider then uses the valid ticket or wallet credential on board. Intercity coaches are outside this cash rule.
       source: Oman Daily cashless notice
     transit_card:
       status: yes
       methods: [Sayir eWallet]
-      notes: Sayir stores credit for city travel and is funded through the Mwasalat app or web portal.
-      source: Mwasalat official app metadata
+      notes: Sayir stores city-travel credit. The official help allows top-up through the app/web portal or authorized points of sale, including without a credit card. The Sayir page also names a mobile-phone contractor as a funding channel. Sayir account QR validation requires both entry and exit; it is not a physical bank card.
+      source: Mwasalat help
     contactless_bank_card:
       status: yes
       schemes: [Visa, Mastercard]
-      notes: Onboard acceptance signage photographed on a Mwasalat city bus in Muscat on 26 July 2026 shows the contactless symbol and lists Visa and Mastercard. This confirms direct contactless card payment on the bus; whether a bank card must be presented again when alighting is not documented.
+      notes: Onboard signage recorded in July shows Visa/Mastercard and the contactless symbol. An Arabic implementation report dated 1 August separately confirms those bank cards in the operator's cashless launch. The public Sayir tap-in/out instruction applies to the account QR, and does not establish a bank-card tap-off rule.
       source: Muscat Daily approved payment methods
     mobile_wallet:
       status: yes
       methods: [Apple Pay, Samsung Pay]
-      notes: The same onboard acceptance sign lists Apple Pay and Samsung Pay alongside Visa and Mastercard, with no other wallet logo displayed. Mwasalat's July cashless notice independently lists both wallets. Sayir app QR validation is recorded separately below.
+      notes: The July onboard sign and an Arabic report of the actual 1 August cashless launch explicitly identify Apple Pay and Samsung Pay alongside Visa/Mastercard. No additional wallet brand is established. Sayir account QR is a separate credential with its own entry/exit rule.
       source: Muscat Daily approved payment methods
     qr_code:
       status: yes
@@ -947,23 +947,37 @@
       notes: The operator-published app description confirms debit/credit-card top-ups of Sayir and smartphone QR validation on the bus acceptance device. Buying or funding a ticket in the app is distinct from tapping a bank card directly on board.
       source: Mwasalat official app metadata
     paper_ticket:
-      status: unknown
-      notes: Current city-bus paper-ticket availability was not established. General booking or intercity-ticket instructions do not confirm a Muscat city-bus paper fare product.
+      status: partial
+      methods: [Carrier-issued printed ticket]
+      notes: The operator's linked Arabic and English passenger terms define a valid ticket as a carrier-issued printed or electronic transport document. The public help describes city-ticket sales at authorized POS locations, while the ticket page offers regular tickets as emailed PDFs. This supports authorized printed ticket formats where issued for the journey; it does not promise onboard paper-ticket sales or restore onboard cash acceptance.
+      source: Mwasalat Arabic passenger transport terms
     tourist_pass:
       status: unknown
-      notes: A dedicated tourist-only Muscat bus pass is not documented.
+      notes: The operator's app release notes establish Period Pass products, but a tourist-specific product, visitor eligibility and current city-pass catalogue were not established. General ticket purchase and an account-free regular-ticket PDF do not prove visitor eligibility for every discounted period product.
   interoperability:
     fare_capping: unknown
     regional_card: unknown
     national_card: unknown
-    notes: Sayir is an operator eWallet; cross-operator interoperability and fare capping were not established. Earlier official Sayir guidance documented account-QR validation on entry and exit, but the bank-card notices do not establish a tap-off rule for cards. The network-wide exit rule is therefore unknown rather than assumed to apply to every payment credential.
+    notes: The official Sayir page explicitly requires account-QR tap-in and tap-out; this was rechecked through a public fetch relay after direct connections failed. Neither the passenger terms nor the Arabic card-payment notices establish whether a bank-card/Apple Pay/Samsung Pay rider must tap off. The help confines Sayir credit to city travel and does not establish another operator's acceptance, a national common fare card, or pay-as-you-go fare capping. The network-wide exit value remains unknown because the credential rules cannot be generalized.
   sources:
+    - title: Mwasalat Arabic passenger transport terms
+      url: https://mwasalat.om/PDF/Terms%20and%20conditions%20-%20Transport%20of%20Passenger%20Arabic%20V1.4.2.pdf
+      accessed: "2026-11-29"
+    - title: Mwasalat English passenger transport terms
+      url: https://mwasalat.om/PDF/Terms%20and%20conditions%20-%20Transport%20of%20Passenger%20English%20V1.4.2.pdf
+      accessed: "2026-11-29"
+    - title: Atheer Arabic cashless implementation report
+      url: https://www.atheer.om/2026/08/01/072619/
+      accessed: "2026-11-29"
+    - title: Mwasalat regular-ticket portal
+      url: https://tickets.mwasalat.om/mtbp/en-gb/ticket
+      accessed: "2026-11-29"
     - title: Mwasalat Sayir
       url: https://tickets.mwasalat.om/mtbp/en-gb/ewallet
-      accessed: "2026-07-22"
+      accessed: "2026-11-29"
     - title: Mwasalat help
       url: https://tickets.mwasalat.om/mtbp/en-gb/other/help
-      accessed: "2026-07-22"
+      accessed: "2026-11-29"
     - title: Mwasalat app
       url: https://apps.apple.com/om/app/mwasalat/id1562970593
       accessed: "2026-07-22"
@@ -982,7 +996,7 @@
     - title: Muscat Daily approved payment methods
       url: https://www.muscatdaily.com/2026/07/05/mwasalat-to-end-cash-payments-on-city-buses-from-august-2026/
       accessed: "2026-07-26"
-  notes: The November review rechecked the city-bus cashless policy in state-published notices and Sayir/app QR functions in operator-published App Store metadata. The earlier July bank-card and wallet-brand evidence is retained; no newer source establishing additional brands or card tap-off was found. The tickets.mwasalat.om help and eWallet pages timed out during this review, so their earlier source access dates have not been advanced.
+  notes: The follow-up inspected the operator's Arabic website, its Arabic/English passenger PDFs, an Arabic report of the actual cashless implementation, and the public help/Sayir/ticket pages retrieved through a public fetch relay. Direct connections to the ticket host still time out. Sayir account QR entry/exit and POS funding/ticket purchase are documented separately from onboard bank cards and wallets. The latter credentials' alighting rule, period-pass visitor eligibility, fare capping and cross-operator acceptance need an explicit operator rule rather than extrapolation from another country or from Sayir.
 
 - id: bangkok-bmta-buses
   country: Thailand
