@@ -19,11 +19,28 @@
       notes: The current account-based service uses app tickets and passes rather than requiring a physical contactless transit card. Availability or withdrawal of any older physical cards was not established by the reviewed official sources.
     contactless_bank_card:
       status: unknown
-      notes: KNET and debit/credit cards are confirmed for eWallet top-up or digital ticket purchase, not as physical bank cards tapped directly on the bus reader. No specific onboard bank-card schemes are established.
+      notes: >-
+        The Arabic app terms section 8.1 permits payment through bank cards
+        directly (البطاقات المصرفية مباشرة) as an alternative to an eWallet
+        balance. Sections 2, 8 and 10.1 scope this to registered-user purchases
+        in the App; section 10.1 redirects the user to an online bank payment
+        gateway. This is confirmed direct card checkout for a digital ticket,
+        not a statement that a physical bank card can be presented to the bus
+        reader. The reviewed operator material neither confirms nor explicitly
+        rejects onboard EMV bank-card acceptance, so that separate claim remains
+        unknown. No onboard card schemes are established.
+      source: CityBus Arabic app terms
     mobile_wallet:
       status: yes
       methods: [Citybuskw eWallet]
-      notes: Select the route and boarding/alighting stops, then purchase a ticket or pass with the app eWallet. KNET, debit/credit cards and Apple Pay fund the account; passengers validate the resulting mobile ticket. Apple Pay checkout is not evidence of direct NFC wallet validation on the bus. The English and Arabic FAQs say Google Pay is not currently supported for app payment.
+      notes: >-
+        Select the route and boarding/alighting stops and purchase with the app
+        eWallet; the app terms also allow direct bank-card checkout instead of
+        preloading that wallet. KNET, debit/credit cards and Apple Pay are
+        documented funding/payment methods; the fare credential is the resulting
+        mobile ticket. Apple Pay checkout is not evidence of direct NFC wallet
+        validation on the bus. The English and Arabic FAQs say Google Pay is not
+        currently supported for app payment.
       source: CityBus English passenger FAQ
     qr_code:
       status: yes
@@ -33,7 +50,15 @@
     official_app:
       status: yes
       methods: [Citybuskw]
-      notes: The official app purchases tickets and daily, weekly, monthly or quarterly passes, and presents tickets in its Tickets/Passes section for onboard validation. Registration requires a Kuwaiti mobile number or an email address; a credit card is not required to create an account. The minimum eWallet top-up documented in the FAQ is KD 3.
+      notes: >-
+        The official app purchases tickets and daily, weekly, monthly or
+        quarterly passes, and presents them in Tickets/Passes for onboard
+        validation. Arabic and English app terms section 8.1 explicitly allow
+        registered users to pay by bank card directly as an alternative to an
+        eWallet balance; section 10.1 describes the online bank-gateway checkout.
+        Registration uses a Kuwaiti mobile number or an email address. The FAQ's
+        KD 3 minimum concerns eWallet top-ups and does not establish a minimum
+        purchase amount for direct card checkout.
       source: CityBus English passenger FAQ
     paper_ticket:
       status: unknown
@@ -53,10 +78,25 @@
     - title: CityBus Arabic passenger FAQ
       url: https://citygroupco.com/faq-arabic/
       accessed: "2026-12-01"
+    - title: CityBus Arabic app terms
+      url: https://citygroupco.com/tc-arabic/
+      accessed: "2026-12-01"
+    - title: CityBus English app terms
+      url: https://citygroupco.com/tc-english/
+      accessed: "2026-12-01"
     - title: Citybuskw official app metadata
       url: https://itunes.apple.com/lookup?id=6448910217&country=kw
       accessed: "2026-12-01"
     - title: CityBus digital service
       url: https://citygroupco.com/citybus-digital/
       accessed: "2026-12-01"
-  notes: This representative Kuwait City record covers CityBus urban and express services, not all Kuwaiti bus operators. Official English and Arabic account/payment guidance and the City Group-published app establish cash purchases, local eWallet and mobile QR ticket validation. The app's KNET/card/Apple Pay funding methods are not treated as direct onboard bank-card or NFC-wallet acceptance. Unpublished physical-card, paper-ticket and tap-off rules remain unknown.
+  notes: >-
+    This representative Kuwait City record covers CityBus urban and express
+    services, not all Kuwaiti bus operators. Official Arabic and English app
+    terms sections 8.1 and 10.1 confirm that a registered passenger may buy a
+    digital ticket directly with a bank card rather than first topping up the
+    eWallet. Passengers still validate the issued mobile QR ticket on the bus.
+    That online checkout is distinct from presenting a physical bank card or
+    NFC wallet to the onboard reader; the reviewed operator sources do not
+    establish a yes/no answer for that method. Unpublished physical-card,
+    paper-ticket and tap-off rules remain unknown.
