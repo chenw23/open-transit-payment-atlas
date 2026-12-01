@@ -9,3 +9,4 @@ dist-data/
 .env.*.local
 .idea/workspace.xml
 .idea/*.iml
+!.idea/open-transit-payment-atlas.iml

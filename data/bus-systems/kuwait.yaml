@@ -1,0 +1,62 @@
+- id: kuwait-city-citybus
+  country: Kuwait
+  city: Kuwait City
+  region: Kuwait metropolitan area
+  network: CityBus Kuwait
+  operator: City Group Company KSCP
+  modes: [city bus, express bus]
+  official_website: https://citygroupco.com/citybus-digital/
+  last_verified: "2026-12-01"
+  boarding_validation: mixed
+  exit_validation: unknown
+  payment:
+    cash:
+      status: yes
+      notes: The operator FAQ lists cash as a ticket-payment option and confirms day-pass purchases from the bus driver. Cash can also fund the app eWallet through a CityBus representative/inspector at stops or the pass office; that top-up channel is separate from direct onboard fare payment.
+      source: CityBus English passenger FAQ
+    transit_card:
+      status: unknown
+      notes: The current account-based service uses app tickets and passes rather than requiring a physical contactless transit card. Availability or withdrawal of any older physical cards was not established by the reviewed official sources.
+    contactless_bank_card:
+      status: unknown
+      notes: KNET and debit/credit cards are confirmed for eWallet top-up or digital ticket purchase, not as physical bank cards tapped directly on the bus reader. No specific onboard bank-card schemes are established.
+    mobile_wallet:
+      status: yes
+      methods: [Citybuskw eWallet]
+      notes: Select the route and boarding/alighting stops, then purchase a ticket or pass with the app eWallet. KNET, debit/credit cards and Apple Pay fund the account; passengers validate the resulting mobile ticket. Apple Pay checkout is not evidence of direct NFC wallet validation on the bus. The English and Arabic FAQs say Google Pay is not currently supported for app payment.
+      source: CityBus English passenger FAQ
+    qr_code:
+      status: yes
+      methods: [Citybuskw mobile QR ticket]
+      notes: The operator-published app instructs passengers to scan the QR on the smartphone ticket using the onboard acceptance device. The FAQ requires an internet connection for the app to function; offline ticket use is not confirmed.
+      source: Citybuskw official app metadata
+    official_app:
+      status: yes
+      methods: [Citybuskw]
+      notes: The official app purchases tickets and daily, weekly, monthly or quarterly passes, and presents tickets in its Tickets/Passes section for onboard validation. Registration requires a Kuwaiti mobile number or an email address; a credit card is not required to create an account. The minimum eWallet top-up documented in the FAQ is KD 3.
+      source: CityBus English passenger FAQ
+    paper_ticket:
+      status: unknown
+      notes: Driver-issued day tickets are documented, but their paper/electronic format and current paper-ticket products were not established by the reviewed sources.
+    tourist_pass:
+      status: unknown
+      notes: Ordinary daily and other period passes exist, but a dedicated tourist product or visitor-specific eligibility rule was not verified. Ordinary all-route passes exclude Airport Express; the separate X1 Airport Express pass has different coverage.
+  interoperability:
+    fare_capping: unknown
+    regional_card: unknown
+    national_card: unknown
+    notes: Fixed-price period passes and discounted ride bundles are not evidence of automatic fare capping. The FAQ restricts wallet credit to CityBus services; a Kuwait-wide common fare card or interoperability with KPTC/KGL is not established. Ordinary alighting validation is not documented; selecting a destination or validating a new ticket when extending a journey does not establish a general tap-off requirement.
+  sources:
+    - title: CityBus English passenger FAQ
+      url: https://citygroupco.com/faq-english/
+      accessed: "2026-12-01"
+    - title: CityBus Arabic passenger FAQ
+      url: https://citygroupco.com/faq-arabic/
+      accessed: "2026-12-01"
+    - title: Citybuskw official app metadata
+      url: https://itunes.apple.com/lookup?id=6448910217&country=kw
+      accessed: "2026-12-01"
+    - title: CityBus digital service
+      url: https://citygroupco.com/citybus-digital/
+      accessed: "2026-12-01"
+  notes: This representative Kuwait City record covers CityBus urban and express services, not all Kuwaiti bus operators. Official English and Arabic account/payment guidance and the City Group-published app establish cash purchases, local eWallet and mobile QR ticket validation. The app's KNET/card/Apple Pay funding methods are not treated as direct onboard bank-card or NFC-wallet acceptance. Unpublished physical-card, paper-ticket and tap-off rules remain unknown.
