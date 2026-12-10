@@ -1,0 +1,69 @@
+- id: tashkent-city-buses
+  country: Uzbekistan
+  city: Tashkent
+  region: Tashkent metropolitan area
+  network: Tashkent city bus network
+  operator: Toshshahartransxizmat JSC
+  modes: [city bus]
+  official_website: https://tashbus.uz/
+  last_verified: "2026-12-10"
+  boarding_validation: mixed
+  exit_validation: unknown
+  payment:
+    cash:
+      status: no
+      notes: Onboard cash fares were suspended on municipal city bus routes from 1 January 2025. A paper QR ticket can still be bought with cash at Multipay, Paynet or Oson infokiosks before boarding; that is not onboard cash acceptance.
+      source: Tashkent bus QR ticket instruction
+    transit_card:
+      status: yes
+      methods: [ATTO transport card]
+      notes: ATTO cards are sold at UzPost offices and metro cash desks. The ATTO transfer tariff applies within 60 minutes of the first payment.
+      source: Tashkent bus payment methods
+    contactless_bank_card:
+      status: yes
+      methods: [Contactless UZCARD, Humo, Visa, Mastercard and UnionPay bank cards]
+      schemes: [UZCARD, Humo, Visa, Mastercard, UnionPay]
+      notes: The official bus payment guidance lists NFC bank cards from UZCARD, Humo, Visa and Mastercard, and the metro payment page also lists UnionPay. A bank card can pay for several passengers, but the bus guidance says bank cards do not support unlimited tariff plans or the transfer compensation available with ATTO.
+      source: Tashkent bus payment methods
+    mobile_wallet:
+      status: partial
+      methods: [ATTO virtual transport card, Uzum Bank, Payme]
+      notes: The official bus guidance lists Uzum Bank, Payme and the ATTO app as smartphone payment channels, and the ATTO app provides a virtual transport card. General Apple Pay or Google Pay NFC wallet acceptance is not explicitly confirmed by the reviewed official sources.
+      source: Tashkent bus payment methods
+    qr_code:
+      status: yes
+      methods: [Paper one-time bus QR ticket, Electronic QR ticket]
+      notes: A paper one-time QR ticket is bought with cash at Multipay, Paynet or Oson infokiosks and is valid for one calendar day. It must be validated at the front-door validator immediately on boarding and kept until the end of the trip. The ATTO app can also present an electronic QR ticket.
+      source: Tashkent bus QR ticket instruction
+    official_app:
+      status: yes
+      methods: [ATTO]
+      notes: The ATTO app provides the virtual transport card and electronic QR ticket used on Tashkent public transport.
+      source: ATTO transport card and QR ticket rules
+    paper_ticket:
+      status: partial
+      methods: [Paper one-time bus QR ticket]
+      notes: The paper QR ticket is the cash-equivalent product for riders without a bank card or ATTO card. It is valid for one calendar day and must be validated on boarding.
+      source: Tashkent bus QR ticket instruction
+    tourist_pass:
+      status: unknown
+      notes: No dedicated tourist or visitor bus pass was verified. ATTO tariff plans are general passenger products.
+  interoperability:
+    fare_capping: unknown
+    regional_card: unknown
+    national_card: unknown
+    notes: ATTO is a Tashkent-wide payment system shared with the metro. The transfer tariff discounts a second ride within 60 minutes and makes a third ride free; this is a transfer benefit, not a verified daily or weekly fare cap. UZCARD and Humo are national bank-card schemes, not transit cards. Marshrutka and other non-municipal services are outside this record.
+  sources:
+    - title: Tashkent bus payment methods
+      url: https://tashtrans.uz/2024/12/30/kak-oplachivat-proezd-v-novom-godu/
+      accessed: "2026-12-10"
+    - title: Tashkent bus QR ticket instruction
+      url: https://tashtrans.uz/2025/01/02/avtobusnye-qr-bilety-dlya-oplaty-proezda-instruktsiya/
+      accessed: "2026-12-10"
+    - title: ATTO transport card and QR ticket rules
+      url: https://atto.uz/tk_qr.pdf
+      accessed: "2026-12-10"
+    - title: Toshshahartransxizmat official site
+      url: https://tashbus.uz/
+      accessed: "2026-12-10"
+  notes: This record covers the municipal Tashkent city bus network operated by Toshshahartransxizmat JSC, not marshrutka minibuses or intercity coaches. The official guidance describes front-door boarding and validator use, but does not document an exit-validation rule for the flat fare; exit validation is therefore left unknown. Onboard cash was suspended from 1 January 2025, and the paper QR ticket bought at an infokiosk is the remaining cash-purchase channel.

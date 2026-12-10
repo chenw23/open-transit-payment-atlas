@@ -1,0 +1,79 @@
+- id: tashkent-metro
+  country: Uzbekistan
+  city: Tashkent
+  region: Tashkent metropolitan area
+  system: Tashkent Metro
+  operator: Toshkent metropoliteni JSC (Ministry of Transport of Uzbekistan)
+  modes: [metro]
+  official_website: https://uzmetro.uz/
+  last_verified: "2026-12-10"
+  payment:
+    gate_entry:
+      local_transit_card:
+        status: yes
+        methods: [ATTO transport card]
+        notes: ATTO cards are sold at metro cash desks, Toshshahartransxizmat offices and UzPost offices. Balances can be topped up in the ATTO app, MyUzCard, Payme, Upay, Apelsin and other payment systems, or with cash or a bank card at cash desks and infokiosks.
+        source: Tashkent Metro payment methods
+      contactless_bank_card:
+        status: yes
+        methods: [Contactless UZCARD, Humo, Visa, Mastercard and UnionPay bank cards]
+        schemes: [UZCARD, Humo, Visa, Mastercard, UnionPay]
+        notes: The metro lists NFC contactless bank cards as a direct turnstile payment method. The ATTO rules define a bank card as a contactless national or international payment card with an NFC module that can pay without entering a PIN.
+        source: Tashkent Metro payment methods
+      mobile_wallet:
+        status: partial
+        methods: [ATTO virtual transport card]
+        notes: The ATTO app can create a virtual transport card that is presented to the validator. The reviewed official sources do not explicitly confirm Apple Pay, Google Pay or other general NFC wallet acceptance at the turnstile.
+        source: ATTO transport card and QR ticket rules
+      qr_code:
+        status: yes
+        methods: [Paper QR ticket, Electronic QR ticket]
+        notes: A paper QR ticket is sold at metro cash desks for cash; an electronic QR ticket is generated in the ATTO app from an attached transport card. The ATTO rules say a QR ticket must be used within 30 minutes of purchase and only from the station named in the ticket.
+        source: ATTO transport card and QR ticket rules
+      official_app:
+        status: yes
+        methods: [ATTO]
+        notes: The ATTO app creates and tops up the virtual transport card and issues electronic QR tickets. The metro also lists ATTO, Payme, Click, Uzum, Alif and Paynet as mobile payment apps.
+        source: ATTO transport card and QR ticket rules
+      paper_or_token:
+        status: partial
+        methods: [Paper QR ticket]
+        notes: The current paper fare product described in the official rules is a QR ticket. The reviewed official sources do not describe a separate token product.
+        source: ATTO transport card and QR ticket rules
+      tourist_pass:
+        status: unknown
+        notes: No dedicated tourist or visitor pass was verified. ATTO tariff plans are general passenger products rather than a visitor-specific pass.
+    ticket_machine:
+      cash:
+        status: partial
+        notes: Paper QR tickets are sold for cash at metro cash desks and self-service payment terminals.
+        source: ATTO transport card and QR ticket rules
+      bank_card:
+        status: partial
+        notes: Self-service terminals can sell a QR ticket paid by bank card, and ATTO card top-ups at cash desks and infokiosks accept bank cards. This is a purchase or top-up channel, not direct gate entry.
+        source: ATTO transport card and QR ticket rules
+      contactless_card:
+        status: unknown
+        notes: The reviewed rules describe bank-card payment at self-service terminals but do not establish contactless bank-card acceptance at every ticket machine.
+      mobile_wallet:
+        status: unknown
+      qr_payment:
+        status: unknown
+        notes: Alif ATM QR is an official QR-code issuance channel, but it is not evidence that station ticket machines accept QR payments.
+  interoperability:
+    open_loop: yes
+    fare_capping: unknown
+    regional_card: unknown
+    national_card: unknown
+    notes: Contactless bank cards are accepted directly at metro turnstiles, so the system is open-loop. The ATTO transfer tariff discounts a second ride within 60 minutes and makes a third ride free; this is a transfer benefit, not a verified daily or weekly fare cap. ATTO is a Tashkent-wide transport payment system shared with city buses, not a nationwide transit card. UZCARD and Humo are national bank-card schemes, not transit cards.
+  sources:
+    - title: Tashkent Metro payment methods
+      url: https://uzmetro.uz/ru/tolov-usullari
+      accessed: "2026-12-10"
+    - title: ATTO transport card and QR ticket rules
+      url: https://atto.uz/tk_qr.pdf
+      accessed: "2026-12-10"
+    - title: ATTO official site
+      url: https://www.atto.uz/en
+      accessed: "2026-12-10"
+  notes: Tashkent Metro is operated by Toshkent metropoliteni JSC under the Ministry of Transport of Uzbekistan. The metro lists ATTO cards, contactless bank cards, mobile apps, QR tickets and biometric payment. FacePay is described as in working mode and PalmPay as available at all stations; biometric entry is linked to an ATTO profile, but the atlas schema has no separate biometric field. The reviewed sources describe entry validation only; no exit-validation rule is documented for the flat-fare metro.
