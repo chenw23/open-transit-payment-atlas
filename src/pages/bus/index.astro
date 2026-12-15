@@ -1,6 +1,6 @@
 ---
+import BaseLayout from "@layouts/BaseLayout.astro";
 import BusPaymentMatrix from "@components/BusPaymentMatrix.astro";
-import SeoHead from "@components/SeoHead.astro";
 import SiteFooter from "@components/SiteFooter.astro";
 import { loadBusSystems } from "@lib/data";
 import {
@@ -89,33 +89,29 @@ const busJsonLd = {
 };
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <SeoHead
-      title={title}
-      description={description}
-      path="/bus/"
-      imagePath="/bus-og-image.png"
-      imageAlt="Open Transit Payment Atlas bus payment-method matrix"
-      jsonLd={busJsonLd}
-    />
-    <link
-      rel="alternate"
-      type="application/json"
-      title="Bus payment methods JSON"
-      href={siteUrl("/data/bus-systems.json")}
-    />
-    <link
-      rel="alternate"
-      type="text/csv"
-      title="Bus payment methods CSV"
-      href={siteUrl("/data/bus-systems.csv")}
-    />
-    <link rel="stylesheet" href={`${import.meta.env.BASE_URL}/styles.css`} />
-  </head>
-  <body>
-    <header class="site-header">
+<BaseLayout
+  title={title}
+  description={description}
+  path="/bus/"
+  imagePath="/bus-og-image.png"
+  imageAlt="Open Transit Payment Atlas bus payment-method matrix"
+  jsonLd={busJsonLd}
+>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/json"
+    title="Bus payment methods JSON"
+    href={siteUrl("/data/bus-systems.json")}
+  />
+  <link
+    slot="head"
+    rel="alternate"
+    type="text/csv"
+    title="Bus payment methods CSV"
+    href={siteUrl("/data/bus-systems.csv")}
+  />
+  <header class="site-header">
       <div class="nav-shell">
         <a class="brand" href={homePath}>
           <span class="brand-mark" aria-hidden="true">T</span>
@@ -269,5 +265,4 @@ const busJsonLd = {
       search?.addEventListener("input", applyBusFilters);
       filter?.addEventListener("change", applyBusFilters);
     </script>
-  </body>
-</html>
+</BaseLayout>
