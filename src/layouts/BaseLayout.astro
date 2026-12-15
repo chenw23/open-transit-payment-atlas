@@ -1,0 +1,33 @@
+---
+import SeoHead from "@components/SeoHead.astro";
+import "@styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  type?: "website" | "article";
+  modifiedDate?: string;
+  imageAlt?: string;
+  imagePath?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, path, ...seoProps } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      path={path}
+      {...seoProps}
+    />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

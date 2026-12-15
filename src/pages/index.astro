@@ -1,6 +1,6 @@
 ---
+import BaseLayout from "@layouts/BaseLayout.astro";
 import PaymentMatrix from "@components/PaymentMatrix.astro";
-import SeoHead from "@components/SeoHead.astro";
 import SiteFooter from "@components/SiteFooter.astro";
 import { loadSystems } from "@lib/data";
 import {
@@ -138,31 +138,27 @@ function joinValues(values: string[]): string {
 }
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <SeoHead
-      title={HOME_TITLE}
-      description={description}
-      path="/"
-      jsonLd={homeJsonLd}
-    />
-    <link
-      rel="alternate"
-      type="application/json"
-      title="Rail payment methods JSON"
-      href={siteUrl("/data/systems.json")}
-    />
-    <link
-      rel="alternate"
-      type="text/csv"
-      title="Rail payment methods CSV"
-      href={siteUrl("/data/systems.csv")}
-    />
-    <link rel="stylesheet" href={`${import.meta.env.BASE_URL}/styles.css`} />
-  </head>
-  <body>
-    <header class="site-header">
+<BaseLayout
+  title={HOME_TITLE}
+  description={description}
+  path="/"
+  jsonLd={homeJsonLd}
+>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/json"
+    title="Rail payment methods JSON"
+    href={siteUrl("/data/systems.json")}
+  />
+  <link
+    slot="head"
+    rel="alternate"
+    type="text/csv"
+    title="Rail payment methods CSV"
+    href={siteUrl("/data/systems.csv")}
+  />
+  <header class="site-header">
       <div class="nav-shell">
         <a class="brand" href={homePath}>
           <span class="brand-mark" aria-hidden="true">T</span>
@@ -421,5 +417,4 @@ function joinValues(values: string[]): string {
       search?.addEventListener("input", applyFilters);
       filter?.addEventListener("change", applyFilters);
     </script>
-  </body>
-</html>
+</BaseLayout>
