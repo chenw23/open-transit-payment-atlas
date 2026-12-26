@@ -2,7 +2,7 @@
   country: Bahrain
   city: Manama
   region: Kingdom of Bahrain
-  network: Bahrain Bus public bus network
+  network: Bahrain Bus
   operator: Bahrain Public Transport Company W.L.L. (BPTC)
   modes: [city bus]
   official_website: https://www.bahrainbus.bh/
