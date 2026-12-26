@@ -1,0 +1,128 @@
+- id: bahrain-public-buses
+  country: Bahrain
+  city: Manama
+  region: Kingdom of Bahrain
+  network: Bahrain Bus public bus network
+  operator: Bahrain Public Transport Company W.L.L. (BPTC)
+  modes: [city bus]
+  official_website: https://www.bahrainbus.bh/
+  last_verified: "2026-12-27"
+  boarding_validation: mixed
+  exit_validation: unknown
+  payment:
+    cash:
+      status: yes
+      notes: >-
+        A single paper ticket costs BHD 0.300 when bought in cash from the driver
+        on entry; the Ministry of Transportation and Telecommunications lists
+        "Single Trip 300 Fils (Cash)" under paper tickets. The Conditions of
+        Carriage state that only Bahraini dinar is accepted for cash single fares
+        and for purchasing smartcard credit, and passengers without a valid
+        ticket must pay the driver on entry or recharge and check in on the
+        onboard ticket vending machine.
+      source: MTT Bus Fares and GO Cards
+    transit_card:
+      status: yes
+      methods: [GO Card]
+      notes: >-
+        The refillable contactless GO Card is the main stored-value fare medium.
+        Riders check in on the onboard ticket machine, which automatically
+        deducts the fare; the GO Card single trip is 275 fils and a daily cap of
+        700 fils applies. Weekly (BHD 3) and monthly (BHD 12, valid 28 days)
+        products are loaded on the card, and concession discounts are applied
+        only via personalised GO Cards. The operator's terms describe the card
+        as a smartcard that must be checked in with enough credit for the whole
+        end-to-end journey.
+      source: BPTC GO Card FAQ
+    contactless_bank_card:
+      status: unknown
+      notes: >-
+        The reviewed official BPTC and MTT material documents the GO Card as the
+        contactless fare medium but does not state that ordinary Visa,
+        Mastercard or other EMV bank cards can be presented to the onboard
+        reader. Online card payment used to buy or recharge GO Card credit is a
+        separate top-up channel and is not evidence of open-loop bank-card
+        acceptance at the gate or onboard reader.
+      source: BPTC Terms and Conditions of Carriage
+    mobile_wallet:
+      status: unknown
+      notes: >-
+        No official source establishes Apple Pay, Google Pay or another phone
+        wallet as a fare credential validated on the bus. BPTC lists stc pay,
+        SADAD, Batelco and "Channels by stc" as channels to recharge GO Card
+        credit; these fund the card rather than turn a phone into an onboard
+        ticket, and the sources do not document direct NFC-wallet tap validation.
+      source: BPTC GO Card Balance and Fares
+    qr_code:
+      status: no
+      notes: >-
+        The Conditions of Carriage state that the network uses paper tickets and
+        smartcard check-in only, and no QR or barcode fare ticket is documented.
+        The official Bahrain Bus app can scan a QR code at bus stops to show live
+        departures, which is journey information rather than a payment credential.
+      source: BPTC Terms and Conditions of Carriage
+    official_app:
+      status: no
+      notes: >-
+        The official Bahrain Bus app (Bahrain Public Transport Company) provides
+        journey planning, routes and live times, reads GO Card balance and
+        travel history via NFC, and the Ministry says it can be used to top up a
+        GO Card. Top-up and account management do not issue a fare credential:
+        riders still validate by GO Card check-in or buy a paper ticket from the
+        driver, and no in-app mobile QR ticket accepted on the bus is documented.
+      source: MTT Planning Your Journey
+    paper_ticket:
+      status: yes
+      notes: >-
+        A physical paper single-trip ticket is available from the driver for
+        BHD 0.300 cash; BPTC describes it as the fallback for passengers who
+        forget their GO Card. The ticket is valid for one journey.
+      source: MTT Bus Fares and GO Cards
+    tourist_pass:
+      status: unknown
+      notes: >-
+        GO Weekly and GO Monthly are ordinary period products available to any
+        rider, but no visitor-exclusive tourist pass or visitor-specific
+        eligibility was verified in the official sources.
+  interoperability:
+    fare_capping: yes
+    regional_card: unknown
+    national_card: unknown
+    notes: >-
+      A daily fare cap of 700 fils applies to GO Card travel, and weekly/monthly
+      products are available; these are network products of BPTC. The reviewed
+      sources do not establish a national multi-modal card or interoperability
+      with other Gulf operators, nor automatic capping for cash paper tickets.
+      Official instructions describe check-in only; they do not document a
+      check-out or tap-off requirement or reader, so exit validation remains
+      unknown rather than inferred as not required.
+  sources:
+    - title: MTT Bus Fares and GO Cards
+      url: https://www.mtt.gov.bh/bus-fares-and-go-cards
+      accessed: "2026-12-27"
+    - title: MTT Planning Your Journey
+      url: https://www.mtt.gov.bh/planning-your-journey
+      accessed: "2026-12-27"
+    - title: BPTC GO Card FAQ
+      url: https://www.bahrainbus.bh/go-card-faq
+      accessed: "2026-12-27"
+    - title: BPTC GO Card Balance and Fares
+      url: https://www.bahrainbus.bh/fares
+      accessed: "2026-12-27"
+    - title: BPTC Terms and Conditions of Carriage
+      url: https://www.bahrainbus.bh/terms-conditions
+      accessed: "2026-12-27"
+    - title: Bahrain Bus app metadata
+      url: https://apps.apple.com/bh/app/bahrain-bus/id1555425621
+      accessed: "2026-12-27"
+  notes: >-
+    This record covers the Bahrain Public Transport Company (Bahrain Bus)
+    urban public-bus network under contract to the Ministry of Transportation
+    and Telecommunications, centred on Manama and covering the Kingdom. It does
+    not cover taxis, private shuttles or intercity coaches. Fare media are cash
+    paper tickets (BHD 0.300, BHD cash only) and the GO Card (275 fils per
+    trip, 700-fils daily cap, BHD 3 weekly and BHD 12 monthly). Boarding is by
+    GO Card check-in or driver-issued paper ticket; no check-out/tap-off rule is
+    published, so exit_validation is unknown. Onboard EMV bank-card acceptance,
+    direct phone-wallet validation and a QR fare ticket were not established by
+    the official sources reviewed on 2026-12-27.
