@@ -1,0 +1,142 @@
+- id: oman-salalah-mwasalat-city-bus
+  country: Oman
+  city: Salalah
+  region: Dhofar Governorate
+  network: Mwasalat Salalah City Bus
+  operator: Oman National Transport Company (Mwasalat), Asyad Group
+  modes: [city bus]
+  official_website: https://mwasalat.om/city
+  last_verified: "2026-12-31"
+  boarding_validation: mixed
+  exit_validation: unknown
+  payment:
+    cash:
+      status: deprecated
+      notes: >-
+        Mwasalat announced that cash is no longer accepted on its city buses in
+        Muscat and Salalah from 1 August 2026; fares are limited to approved
+        electronic payment methods. The official notice was posted on the
+        company's verified X account and reported by Oman Daily and Oman
+        Observer. Cash was the historical onboard fare medium in Salalah,
+        including zone-based cash fares, so this is recorded as discontinued
+        rather than never supported.
+      source: "Oman Daily: Mwasalat stops cash payments in Muscat and Salalah"
+    transit_card:
+      status: unknown
+      notes: >-
+        The operator's official app listing documents the Sayir stored-value
+        e-wallet, but riders present its QR code rather than a physical transit
+        card. Omani press after the cashless launch refers to a Mwasalat
+        smartcard alongside the app wallet; no operator page or app help page
+        reviewed establishes a current physical card product, its issuance or
+        onboard reader usage, so a local transit-card claim is not upgraded to
+        yes.
+    contactless_bank_card:
+      status: yes
+      schemes: [Visa, Mastercard]
+      notes: >-
+        Mwasalat said in February 2026 that fares could be paid by card on all
+        of its buses, and its 1 August 2026 cashless launch in Muscat and
+        Salalah lists Visa and Mastercard among the approved methods; Atheer
+        reports riders complete payment with a single tap on the onboard reader.
+        This is direct open-loop EMV acceptance on the bus, distinct from using
+        a debit/credit card only to top up the Sayir wallet in the app.
+      source: "Atheer: Faster than cash digital payments begin in Muscat and Salalah"
+    mobile_wallet:
+      status: yes
+      methods: [Apple Pay, Samsung Pay]
+      notes: >-
+        The 1 August 2026 digital-payment launch in Muscat and Salalah includes
+        Apple Pay and Samsung Pay wallets, which riders tap on the onboard
+        acceptance device according to Atheer's launch-day report. These wallet
+        taps are separate from the Mwasalat app's own Sayir QR credential.
+      source: "Atheer: Faster than cash digital payments begin in Muscat and Salalah"
+    qr_code:
+      status: yes
+      methods: [Mwasalat app QR ticket, Sayir e-wallet QR]
+      notes: >-
+        The official Mwasalat app (Oman National Transport Company) lets riders
+        buy IC and IC Express tickets or top up the Sayir e-wallet in advance
+        with any debit/credit card, then validate the ride on the bus acceptance
+        device with a QR code shown on the smartphone. This is the documented
+        in-app fare credential.
+      source: Mwasalat app listing (Apple App Store)
+    official_app:
+      status: yes
+      methods: [Mwasalat]
+      notes: >-
+        The official Mwasalat app provides journey planning, ticket purchase,
+        Sayir e-wallet top-up and the QR fare credential accepted on the bus.
+        Online card checkout or wallet top-up is a funding channel; the fare
+        credential itself is the onboard-validated QR, while direct bank-card
+        and Apple/Samsung Pay taps are a separate onboard method.
+      source: Mwasalat app listing (Apple App Store)
+    paper_ticket:
+      status: unknown
+      notes: >-
+        Driver-issued paper tickets were part of the earlier cash system, but
+        the post-1 August 2026 policy limits city-bus fares to approved
+        electronic payment methods and the official app documents digital QR
+        tickets only. No current official paper-ticket product or outlet was
+        verified, so the present status is recorded as unknown rather than
+        inferred as supported or banned.
+    tourist_pass:
+      status: unknown
+      notes: >-
+        Mwasalat documents seasonal and category-specific ticket packages
+        nationally, but no visitor-exclusive tourist pass for Salalah city
+        buses was verified in official sources.
+  interoperability:
+    fare_capping: unknown
+    regional_card: unknown
+    national_card: unknown
+    notes: >-
+      Salalah city routes 20 (Al Saadah - Port Accommodation) and 21 (Salalah
+      Airport - Mwasalat Bus Station) sit within the national Mwasalat network,
+      but the reviewed sources establish only the operator's own Sayir wallet,
+      app QR and open-loop bank-card/wallet taps; no fare cap, regional card or
+      interoperability with other Gulf or Omani operators is documented. Boarding
+      accepts either a card/wallet tap or an app QR scan (mixed validation).
+      The official app description and operator pages do not publish a
+      check-out or tap-off requirement; travel guides describe zone-based
+      alighting scans and a maximum-fare deduction when riders fail to tag off,
+      but that rule is not confirmed by an official source, so
+      exit_validation remains unknown rather than being set to required.
+  sources:
+    - title: Mwasalat City Bus Routes
+      url: https://mwasalat.om/city
+      accessed: "2026-12-31"
+    - title: Mwasalat app listing (Apple App Store)
+      url: https://apps.apple.com/om/app/mwasalat/id1562970593
+      accessed: "2026-12-31"
+    - title: Mwasalat app listing (Google Play)
+      url: https://play.google.com/store/apps/details?id=om.mwasalat.app&hl=en&gl=OM
+      accessed: "2026-12-31"
+    - title: Salalah Airport To and From
+      url: https://www.salalahairport.co.om/en/content/to-from
+      accessed: "2026-12-31"
+    - title: "Oman Daily: Mwasalat stops cash payments in Muscat and Salalah"
+      url: "https://www.omandaily.om/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A%D8%A9/na/%D9%85%D9%88%D8%A7%D8%B5%D9%84%D8%A7%D8%AA-%D8%AA%D9%88%D9%82%D9%81-%D8%A7%D9%84%D8%AF%D9%81%D8%B9-%D8%A7%D9%84%D9%86%D9%82%D8%AF%D9%8A-%D9%81%D9%8A-%D8%AD%D8%A7%D9%81%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%82%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D8%A8%D9%85%D8%B3%D9%82%D8%B7-%D9%88%D8%B5%D9%84%D8%A7%D9%84%D8%A9"
+      accessed: "2026-12-31"
+    - title: "Oman Observer: Mwasalat rejects cash beginning from August"
+      url: https://www.omanobserver.om/article/1193655/oman/city-buses-will-not-accept-cash-from-august-1
+      accessed: "2026-12-31"
+    - title: "Atheer: Faster than cash digital payments begin in Muscat and Salalah"
+      url: https://www.atheer.om/2026/08/01/072619/
+      accessed: "2026-12-31"
+  notes: >-
+    This record covers Mwasalat (Oman National Transport Company, Asyad Group)
+    urban public-bus services in Salalah, specifically city routes 20 (Al
+    Saadah - Port Accommodation) and 21 (Salalah Airport - Mwasalat Bus
+    Station), as listed on the operator's city-routes page; it does not cover
+    intercity coaches (including Muscat-Salalah IC services), taxis or private
+    shuttles. From 1 August 2026 Mwasalat stopped accepting cash on city buses
+    in both Muscat and Salalah (official company X notice reported by Oman
+    Daily and Oman Observer). Approved onboard methods are direct Visa or
+    Mastercard contactless tap and Apple Pay/Samsung Pay (Atheer launch-day
+    report), alongside the official Mwasalat app's QR ticket and Sayir
+    e-wallet (operator app listings). The app and e-wallet are funded with a
+    debit/credit card online; that top-up is distinct from direct onboard bank
+    card acceptance. A physical Sayir/Mwasalat smartcard is mentioned in press
+    but not verified on an official page, and no official tap-off/check-out
+    rule was found, so transit_card and exit_validation stay unknown.
